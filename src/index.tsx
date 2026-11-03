@@ -1,0 +1,12 @@
+import './styles/_index.scss';
+
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+
+import { AppRouter } from './router/index.tsx';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <AppRouter />
+  </StrictMode>,
+)

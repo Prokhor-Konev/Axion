@@ -1,0 +1,45 @@
+appId: 'ru.axion'
+productName: 'Axion'
+asar: true
+
+directories:
+  output: 'release'
+
+files:
+  - '.dist/**'
+  - '.dist-electron/**/*'
+  - 'package.json'
+
+win:
+  target:
+    - 'nsis'
+  artifactName: 'Axion-Setup-${version}.${ext}'
+  icon: 'build/icon.ico'
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+
+  language: 1049
+  installerLanguages:
+    - ru_RU
+  
+  installerIcon: 'build/icon.ico'
+  uninstallerIcon: 'build/icon.ico'
+
+  createStartMenuShortcut: true
+  createDesktopShortcut: true
+
+extraResources:
+  
+  - from: 'runtime'
+    to: 'runtime'
+    filter:
+      - '**/*'
+  
+  - from: 'java-src/target/axion-java.jar'
+    to: 'java/axion-java.jar'
+  
+  - from: 'build/icon.ico'
+    to: 'icon.ico'

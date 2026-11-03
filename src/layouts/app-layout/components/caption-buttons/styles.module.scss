@@ -1,0 +1,21 @@
+.caption-buttons {
+    flex: 0 0 48px;
+    display: flex;
+    width: fit-content;
+    height: 48px;
+    align-items: center;
+    gap: 8px;
+
+    .caption-button {
+        width: 24px;
+        height: 24px;
+        transition: .2s ease all;
+        -webkit-app-region: no-drag;
+
+
+        &:hover {
+            transform: scale(1.2);
+            border-radius: 8px;
+        }
+    }
+}

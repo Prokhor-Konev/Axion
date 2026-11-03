@@ -1,0 +1,84 @@
+@import './variables';
+
+@font-face {
+  font-family: 'Mandys Sketch';
+  src: url('../assets/fonts/MandysSketch.ttf');
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+
+  // Light theme colors
+  @media screen and (prefers-color-scheme:light),
+  screen and (prefers-color-scheme:no-preference) {
+    --bg: #E8EEF7;
+    --accent: #4A8DFF;
+    --accent-1: #BFD7FF;
+    --stroke: #1F2A37;
+    --stroke-1: #1F2A37;
+    --gray: #D6E3F8;
+    --gray-1: #7A8CA3;
+    --gray-2: #485563;
+    --warning: #F1955C;
+    --danger: #FF4A4D;
+  }
+
+  // Dark theme colors
+  @media screen and (prefers-color-scheme:dark) {
+    --bg: #1F2A37;
+    --accent: #4A8DFF;
+    --accent-1: #BFD7FF;
+    --stroke: #E8EEF7;
+    --stroke-1: #F8FAFF;
+    --gray: #485563;
+    --gray-1: #7A8CA3;
+    --gray-2: #D6E3F8;
+    --warning: #F1955C;
+    --danger: #FF4A4D;
+  }
+
+  --family: 'Mandys Sketch',
+  sans-serif;
+}
+
+#root {
+  width: 100vw;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--stroke);
+  font-family: var(--family);
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--family);
+  @include fs(base);
+}
+
+.app-rough-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s ease all;
+
+  svg {
+    transition: .2s ease all;
+  }
+}

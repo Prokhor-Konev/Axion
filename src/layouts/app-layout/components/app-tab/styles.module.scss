@@ -1,0 +1,11 @@
+.container {
+    -webkit-app-region: no-drag;
+
+    .tab-content {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        gap: 8px;
+        user-select: none;
+    }
+}

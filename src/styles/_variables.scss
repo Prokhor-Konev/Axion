@@ -1,0 +1,13 @@
+@use 'sass:map';
+
+$fs: (
+    'xs': 12px,
+    'sm': 16px,
+    'base': 20px,
+    'lg': 32px,
+    'xl': 48px
+);
+
+@mixin fs($size: $fs) {
+    font-size: map.get($fs, $size);
+}
