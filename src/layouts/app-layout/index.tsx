@@ -4,11 +4,11 @@ import { RoughSVG } from 'react-rough-fiber';
 import { Outlet } from 'react-router-dom';
 import { v4 } from 'uuid';
 
-import { AppLogoIcon } from '@icons/app-logo-icon';
-import { HomeIcon } from '@icons/home-icon';
+import { Icon } from '@icons/index';
 
 import { AppTabs, AppTabType } from './components/app-tabs';
 import { CaptionButtons } from './components/caption-buttons';
+import { StatusBar } from './components/status-bar';
 import s from './styles.module.scss';
 
 
@@ -18,9 +18,9 @@ export const AppLayout: React.FC = () => {
     const [windowSize, setWindowSize] = useState({ width: window.innerWidth, height: window.innerHeight });
 
     const [tabs, setTabs] = useState<AppTabType[]>([
-        { id: 'home-tab', path: '/', kind: 'home', icon: <HomeIcon size={24} />, title: 'Главная' },
         { id: v4(), path: '/projects/1', kind: 'project', closable: true, title: 'Проект №1' },
         { id: v4(), path: '/projects/2', kind: 'project', closable: true, title: 'Проект №2' },
+        { id: 'home-tab', path: '/', kind: 'fixed', icon: <Icon type="home" size={24} borderColor="bg" />, title: 'Главная' },
         { id: v4(), path: '/projects/3', kind: 'project', closable: true, title: 'Проект №3' },
     ])
 
@@ -41,7 +41,7 @@ export const AppLayout: React.FC = () => {
                 <div className={s['window-menu']}>
                     <div className={s['left-container']}>
                         <div className={s['app-meta-container']}>
-                            <AppLogoIcon size={32} />
+                            <Icon type="app-logo" size={32} borderColor="bg" />
                             <div className={s['app-name']}>Axion</div>
                         </div>
                         <div className={s['tab-container']}>
@@ -84,7 +84,9 @@ export const AppLayout: React.FC = () => {
             <section className={s['app-viewport']}>
                 <Outlet />
             </section>
-            <section className={s['status-bar']}></section>
+            <section className={s['status-bar']}>
+                <StatusBar />
+            </section>
         </main>
     )
 }

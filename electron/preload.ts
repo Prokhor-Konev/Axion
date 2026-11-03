@@ -1,7 +1,8 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
+
 contextBridge.exposeInMainWorld('app', {
-    getAppName: () => 'Axion',
+    getAppVersion: () => ipcRenderer.invoke('app:version'),
     getJavaVersion: () => ipcRenderer.invoke('java:version'),
     pingJava: () => ipcRenderer.invoke('java:ping'),
     isPackaged: () => ipcRenderer.invoke('is-packaged'),

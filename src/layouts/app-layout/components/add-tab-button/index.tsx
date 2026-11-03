@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { RoughSurface } from '@components/rough-surface';
-import { PlusIcon } from '@icons/plus-icon';
+import { Icon } from '@icons/index';
 
 import s from './styles.module.scss';
 
@@ -19,7 +19,7 @@ export const AddTabButton: React.FC<Props> = ({ onClick }) => {
 
     return (
         <RoughSurface
-            baseSize={{ width: 32, height: 32 }}
+            baseSize={{ width: 24, height: 24 }}
             states={{
                 normal: {
                     fill: 'transparent',
@@ -36,7 +36,7 @@ export const AddTabButton: React.FC<Props> = ({ onClick }) => {
             }}
             contentClassName={s['plus-icon']}
         >
-            <PlusIcon randomSeed={!!plusRandom.length} />
+            <Icon type='plus' randomSeed={!!plusRandom.length} />
         </RoughSurface>
     )
 }

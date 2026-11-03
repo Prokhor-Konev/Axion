@@ -63,6 +63,8 @@ const getJavaCorePath = (): string => app.isPackaged
     ? path.join(process.resourcesPath, 'java', 'axion-java.jar')
     : path.join(app.getAppPath(), 'java-src', 'target', 'axion-java.jar');
 
+ipcMain.handle('app:version', async () => app.getVersion())
+
 ipcMain.handle('java:version', async () => {
     const javaPath = getJavaPath();
 

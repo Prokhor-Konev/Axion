@@ -25,6 +25,9 @@
         z-index: 0;
         pointer-events: none;
         transition: .2s ease all;
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
         svg {
             transition: .2s ease all;
@@ -38,6 +41,10 @@
         z-index: 0;
         user-select: none;
         transition: .2s ease all;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
         @include fs(base);
     }
 }

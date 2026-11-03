@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 
 import { RoughSurface } from '@components/rough-surface';
-import { CaptionCloseIcon } from '@icons/caption-close-icon';
+import { Text } from '@components/text';
+import { Icon } from '@icons/index';
 
 import { AppTabType } from '../app-tabs';
 import s from './styles.module.scss';
@@ -26,7 +27,7 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
 
     const handleKeyDown = (e: KeyboardEvent) => {
         console.log(data.title, e.key, e.ctrlKey);
-        if (['w','W','ц','Ц'].includes(e.key) && e.ctrlKey) {
+        if (['w', 'W', 'ц', 'Ц'].includes(e.key) && e.ctrlKey) {
             e.preventDefault();
             e.stopPropagation();
             onClose?.();
@@ -64,7 +65,11 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
                 : null
             }
             {data.title
-                ? <div className={s['tab-title']}>{data.title}</div>
+                ? <div className={s['tab-title']}>
+                    <Text borderColor='bg'>
+                        {data.title}
+                    </Text>
+                </div>
                 : null
             }
             {data.closable
@@ -96,7 +101,9 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
                     style={{ background: 'transparent' }}
                     needFocus={false}
                 >
-                    <CaptionCloseIcon
+                    <Icon
+                        type='caption-close'
+                        borderColor='bg'
                         size={24}
                         color={closeHover ? 'var(--accent)' : 'var(--stroke)'}
                         randomSeed={closeHover}

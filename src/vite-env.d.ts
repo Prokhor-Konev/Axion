@@ -8,7 +8,7 @@ interface JavaPingResult {
 
 interface Window {
     app: {
-        getAppName: () => string,
+        getAppVersion: () => Promise<string>,
         getJavaVersion: () => Promise<string>,
         pingJava: () => Promise<JavaPingResult>,
         isPackaged: () => Promise<boolean>,

@@ -1,12 +1,10 @@
 import type React from "react";
 import { useLayoutEffect, useState } from 'react';
 
-import { CaptionCloseIcon } from '@icons/caption-close-icon';
-import { CaptionMaximizeIcon } from '@icons/caption-maximize-icon';
-import { CaptionMinimizeIcon } from '@icons/caption-minimize-icon';
-import { CaptionRestoreIcon } from '@icons/caption-restore-icon';
+import { Icon } from '@icons/index';
 
 import s from './styles.module.scss';
+
 
 type CaptionButtons = 'minimize' | 'maximize' | 'close';
 
@@ -28,7 +26,7 @@ export const CaptionButtons: React.FC = () => {
             ? p.filter(t => t !== type)
             : p.includes(type) ? p : [...p, type]
     );
-    
+
     return (
         <div className={s['caption-buttons']}>
             <div
@@ -37,7 +35,8 @@ export const CaptionButtons: React.FC = () => {
                 onMouseLeave={() => setCaptionHover("minimize", false)}
                 onClick={() => window.app.window.minimize()}
             >
-                <CaptionMinimizeIcon
+                <Icon
+                    type="caption-minimize"
                     randomSeed={hoveredCaption.includes('minimize')}
                     color={hoveredCaption.includes('minimize') ? 'var(--accent)' : 'var(--stroke)'}
                 />
@@ -48,16 +47,10 @@ export const CaptionButtons: React.FC = () => {
                 onMouseLeave={() => setCaptionHover("maximize", false)}
                 onClick={() => window.app.window.toggleMaximize()}
             >
-                {!isMaximized
-                    ? <CaptionMaximizeIcon
-                        randomSeed={hoveredCaption.includes('maximize')}
-                        color={hoveredCaption.includes('maximize') ? 'var(--accent)' : 'var(--stroke)'}
-                    />
-                    : <CaptionRestoreIcon
-                        randomSeed={hoveredCaption.includes('maximize')}
-                        color={hoveredCaption.includes('maximize') ? 'var(--accent)' : 'var(--stroke)'}
-                    />
-                }
+                <Icon type={!isMaximized ? 'caption-maximize' : 'caption-restore'}
+                    randomSeed={hoveredCaption.includes('maximize')}
+                    color={hoveredCaption.includes('maximize') ? 'var(--accent)' : 'var(--stroke)'}
+                />
             </div>
             <div
                 className={s['caption-button']}
@@ -65,7 +58,8 @@ export const CaptionButtons: React.FC = () => {
                 onMouseLeave={() => setCaptionHover("close", false)}
                 onClick={() => window.app.window.close()}
             >
-                <CaptionCloseIcon
+                <Icon
+                    type="caption-close"
                     randomSeed={hoveredCaption.includes('close')}
                     color={hoveredCaption.includes('close') ? 'var(--accent)' : 'var(--stroke)'}
                 />

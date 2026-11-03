@@ -1,0 +1,40 @@
+import React from 'react';
+
+import { AvailableColors, useTheme } from '@hooks/useTheme';
+
+
+type Props = {
+    className?: string;
+    style?: React.CSSProperties;
+    children: React.ReactNode;
+    size?: 'xs' | 'sm' | 'base' | 'lg' | 'xl';
+    borderColor: AvailableColors;
+}
+
+export const Text: React.FC<Props> = ({ children, className, style, size = 'base', borderColor }) => {
+    const { theme } = useTheme();
+
+    return (
+        <span
+            style={{
+                fontSize: `var(--${size})`,
+                textShadow: borderColor === 'transparent'
+                    ? undefined
+                    : [
+                        `2px 0 ${theme[borderColor]}`,
+                        `-2px 0 ${theme[borderColor]}`,
+                        `0 2px ${theme[borderColor]}`,
+                        `0 -2px ${theme[borderColor]}`,
+                        `1px 1px ${theme[borderColor]}`,
+                        `-1px -1px ${theme[borderColor]}`,
+                        `1px -1px ${theme[borderColor]}`,
+                        `-1px 1px ${theme[borderColor]}`,
+                    ].join(', '),   
+                ...style
+            }}
+            className={className}
+        >
+            {children}
+        </span>
+    )
+}

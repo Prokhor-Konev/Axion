@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { RoughSurface } from '@components/rough-surface';
+import { Text } from '@components/text';
 
 
 type Props = {
@@ -51,7 +52,7 @@ export const Button: React.FC<Props> = ({
                 }
             }}
         >
-            {children}
+            <Text borderColor={type === 'primary' ? 'bg' : 'transparent'}>{children}</Text>
         </RoughSurface>
     )
 }

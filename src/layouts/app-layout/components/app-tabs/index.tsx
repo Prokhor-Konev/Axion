@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { AddTabButton } from '../add-tab-button';
@@ -8,7 +8,7 @@ import s from './styles.module.scss';
 
 export type AppTabType = {
     id: string;
-    kind: 'home' | 'project' | 'other';
+    kind: 'fixed' | 'project' | 'other';
     title?: string;
     icon?: React.ReactNode;
     closable?: boolean;
@@ -22,11 +22,13 @@ type Props = {
     onTabCreate?: () => void;
 }
 
-export const AppTabs: React.FC<Props> = ({ tabs, onTabClose, onTabCreate }) => {
+export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCreate }) => {
     const location = useLocation();
     const navigate = useNavigate();
 
     const scrollableRef = useRef<HTMLDivElement>(null);
+
+    const tabs = useMemo(() => [...propsTabs].sort((a, b) => Number(b.kind === 'fixed') - Number(a.kind === 'fixed')), [propsTabs])
 
     const tabSizes = useRef<Map<string, { width: number, height: number }>>(new Map());
     const [activeTab, setActiveTab] = useState(tabs.find(t => location.pathname === t.path) ?? tabs[0]);
@@ -42,6 +44,27 @@ export const AppTabs: React.FC<Props> = ({ tabs, onTabClose, onTabCreate }) => {
         observer.observe(scrollableRef.current);
         return () => observer.disconnect();
     }, [scrollableRef.current])
+
+    useEffect(() => {
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [activeTab, tabs])
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+        console.log(tabs);
+        if (e.key === 'Tab' && e.ctrlKey && !e.shiftKey) {
+            e.preventDefault();
+            const currentIndex = tabs.findIndex(t => t.id === activeTab.id);
+            if ([-1, tabs.length - 1].includes(currentIndex)) return;
+            setActiveTab(tabs[currentIndex + 1]);
+        }
+        if (e.key === 'Tab' && e.ctrlKey && e.shiftKey) {
+            e.preventDefault();
+            const currentIndex = tabs.findIndex(t => t.id === activeTab.id);
+            if ([-1, 0].includes(currentIndex)) return;
+            setActiveTab(tabs[currentIndex - 1]);
+        }
+    }
 
     const handleTabResize = (id: string, size?: { width: number, height: number }) => {
         if (!scrollableRef.current) return;
@@ -59,7 +82,7 @@ export const AppTabs: React.FC<Props> = ({ tabs, onTabClose, onTabCreate }) => {
     }
 
     const handleTabClose = (tab: AppTabType, i: number) => {
-        const filteredTabs = tabs.filter(t => t.kind !== 'home');
+        const filteredTabs = tabs.filter(t => t.kind !== 'fixed');
         onTabClose?.(tab)
         if (activeTab.id === tab.id) {
             if (i + 1 === filteredTabs.length && i > 0) {
@@ -67,7 +90,7 @@ export const AppTabs: React.FC<Props> = ({ tabs, onTabClose, onTabCreate }) => {
             } else if (i + 1 < filteredTabs.length) {
                 setActiveTab(filteredTabs[i + 1]);
             } else {
-                setActiveTab(tabs.filter(t => t.kind === 'home')[0])
+                setActiveTab(tabs.filter(t => t.kind === 'fixed')[0])
             }
         }
         handleTabResize(tab.id)
@@ -76,7 +99,7 @@ export const AppTabs: React.FC<Props> = ({ tabs, onTabClose, onTabCreate }) => {
     return (
         <div className={s.container}>
             <div className={s['fixed-tabs']}>
-                {tabs.filter(t => t.kind === 'home').map(tab => (
+                {tabs.filter(t => t.kind === 'fixed').map(tab => (
                     <AppTab
                         key={tab.id}
                         data={tab}
@@ -86,7 +109,7 @@ export const AppTabs: React.FC<Props> = ({ tabs, onTabClose, onTabCreate }) => {
                 ))}
             </div>
             <div className={s.scrollable} ref={scrollableRef}>
-                {tabs.filter(t => t.kind !== 'home').map((tab, i) => (
+                {tabs.filter(t => t.kind !== 'fixed').map((tab, i) => (
                     <AppTab
                         key={tab.id}
                         data={tab}
