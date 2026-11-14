@@ -1,6 +1,6 @@
 import { Home, Icon, Maximize, Minimize, Minus, Plus, X } from 'react-feather';
 
-import { Themes } from '@hooks/useTheme';
+import { Themes } from '@themes';
 
 
 type ConfigType<T extends string> = Record<T, Partial<Record<keyof Themes, Icon | string>>>

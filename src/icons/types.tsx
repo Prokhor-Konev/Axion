@@ -1,4 +1,4 @@
-import { AvailableColors } from '@hooks/useTheme';
+import { AvailableColors } from '@themes';
 
 import { AvailableIcons } from './icons-config';
 

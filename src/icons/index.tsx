@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { RoughSVG } from 'react-rough-fiber';
 
-import { useTheme } from '../hooks/useTheme';
+import { useTheme } from '@themes';
+
 import { ICONS_CONFIG } from './icons-config';
 import { IconProps } from './types';
 
@@ -23,7 +24,7 @@ export const Icon: React.FC<IconProps> = ({ type, borderColor = 'transparent', s
             />
         }
         const IconComponent = configIcon;
-        return <IconComponent color={color ?? theme.stroke} size={size} />
+        return <IconComponent color={color ?? theme.colors.stroke} size={size} />
     }
 
     useEffect(() => {
@@ -43,10 +44,10 @@ export const Icon: React.FC<IconProps> = ({ type, borderColor = 'transparent', s
                 height: size,
                 filter: borderColor !== 'transparent'
                     ? [
-                        `drop-shadow(1px 0 ${theme[borderColor]})`,
-                        `drop-shadow(-1px 0 ${theme[borderColor]})`,
-                        `drop-shadow(0 1px ${theme[borderColor]})`,
-                        `drop-shadow(0 -1px ${theme[borderColor]})`,
+                        `drop-shadow(1px 0 ${theme.colors[borderColor]})`,
+                        `drop-shadow(-1px 0 ${theme.colors[borderColor]})`,
+                        `drop-shadow(0 1px ${theme.colors[borderColor]})`,
+                        `drop-shadow(0 -1px ${theme.colors[borderColor]})`,
                     ].join(' ')
                     : undefined,
             }}

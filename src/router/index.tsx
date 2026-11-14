@@ -4,14 +4,17 @@ import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 
 import { AppLayout } from '@layouts/app-layout';
 import { App } from '@src/App';
+import { useTheme } from '@themes';
 
 
 export const AppRouter: React.FC = () => {
+    const { variables } = useTheme();
+
     const routes = useMemo(() => (
         <Routes>
             <Route element={<AppLayout />}>
                 <Route index path="/" element={<App />} />
-                <Route path="*" element={'Не нашлось :('}/>
+                <Route path="*" element={'Не нашлось :('} />
             </Route>
         </Routes>
     ), [])
@@ -22,7 +25,16 @@ export const AppRouter: React.FC = () => {
 
     if (isPackaged === null) return <div>Загрузка...</div>;
 
-    return isPackaged
-        ? <HashRouter>{routes}</HashRouter>
-        : <BrowserRouter>{routes}</BrowserRouter>
+    return <div style={{
+        ...variables,
+        width: '100vw',
+        height: '100vh',
+        minWidth: 0,
+        color: 'var(--stroke)'
+    }}>
+        {isPackaged
+            ? <HashRouter>{routes}</HashRouter>
+            : <BrowserRouter>{routes}</BrowserRouter>
+        }
+    </div >
 }

@@ -6,40 +6,11 @@
 }
 
 :root {
-  // Light theme colors
-  @media screen and (prefers-color-scheme:light),
-  screen and (prefers-color-scheme:no-preference) {
-    --bg: #E8EEF7;
-    --accent: #4A8DFF;
-    --accent-1: #BFD7FF;
-    --stroke: #1F2A37;
-    --stroke-1: #1F2A37;
-    --gray: #D6E3F8;
-    --gray-1: #7A8CA3;
-    --gray-2: #485563;
-    --warning: #F1955C;
-    --danger: #FF4A4D;
-  }
-
-  // Dark theme colors
-  @media screen and (prefers-color-scheme:dark) {
-    --bg: #1F2A37;
-    --accent: #4A8DFF;
-    --accent-1: #BFD7FF;
-    --stroke: #E8EEF7;
-    --stroke-1: #F8FAFF;
-    --gray: #485563;
-    --gray-1: #7A8CA3;
-    --gray-2: #D6E3F8;
-    --warning: #F1955C;
-    --danger: #FF4A4D;
-  }
-
-  --xs: 12px,
-  --sm: 16px,
-  --base: 20px,
-  --lg: 32px,
-  --xl: 48px
+  --xs: 12px;
+  --sm: 16px;
+  --base: 20px;
+  --lg: 32px;
+  --xl: 48px;
 
   --family: 'Mandys Sketch',
   sans-serif;

@@ -2,8 +2,8 @@ import { merge } from 'lodash';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { RoughSVG } from 'react-rough-fiber';
 
-import { AvailableColors, useTheme } from '@hooks/useTheme';
 import { NonPartial } from '@src/types';
+import { AvailableColors, useTheme } from '@themes';
 
 import s from './styles.module.scss';
 
@@ -228,7 +228,7 @@ export const RoughSurface: React.FC<Props> = ({
                 transform: `scale(${state.scale})`,
                 width: size.width,
                 height: size.height,
-                background: theme['bg'],
+                background: theme.colors['bg'],
                 borderRadius: radius,
                 ...style,
             }}
@@ -256,8 +256,8 @@ export const RoughSurface: React.FC<Props> = ({
                     xmlns="http://www.w3.org/2000/svg"
                     width={size.width}
                     height={size.height || 0}
-                    stroke={state.stroke !== 'transparent' ? theme[state.stroke] : 'transparent'}
-                    fill={state.fill !== 'transparent' ? theme[state.fill] : 'transparent'}
+                    stroke={state.stroke !== 'transparent' ? theme.colors[state.stroke] : 'transparent'}
+                    fill={state.fill !== 'transparent' ? theme.colors[state.fill] : 'transparent'}
                 >
                     {renderShape === 'rect'
                         ? < path
@@ -280,7 +280,7 @@ export const RoughSurface: React.FC<Props> = ({
             <div
                 ref={ref}
                 className={`${s.content} ${contentClassName ?? ''}`}
-                style={{ padding, color: state.color !== 'transparent' ? theme[state.color] : 'transparent' }}
+                style={{ padding, color: state.color !== 'transparent' ? theme.colors[state.color] : 'transparent' }}
             >
                 {children}
             </div>

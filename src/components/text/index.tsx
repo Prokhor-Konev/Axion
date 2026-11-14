@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { AvailableColors, useTheme } from '@hooks/useTheme';
+import { AvailableColors, useTheme } from '@themes';
 
 
 type Props = {
@@ -21,14 +21,14 @@ export const Text: React.FC<Props> = ({ children, className, style, size = 'base
                 textShadow: borderColor === 'transparent'
                     ? undefined
                     : [
-                        `2px 0 ${theme[borderColor]}`,
-                        `-2px 0 ${theme[borderColor]}`,
-                        `0 2px ${theme[borderColor]}`,
-                        `0 -2px ${theme[borderColor]}`,
-                        `1px 1px ${theme[borderColor]}`,
-                        `-1px -1px ${theme[borderColor]}`,
-                        `1px -1px ${theme[borderColor]}`,
-                        `-1px 1px ${theme[borderColor]}`,
+                        `2px 0 ${theme.colors[borderColor]}`,
+                        `-2px 0 ${theme.colors[borderColor]}`,
+                        `0 2px ${theme.colors[borderColor]}`,
+                        `0 -2px ${theme.colors[borderColor]}`,
+                        `1px 1px ${theme.colors[borderColor]}`,
+                        `-1px -1px ${theme.colors[borderColor]}`,
+                        `1px -1px ${theme.colors[borderColor]}`,
+                        `-1px 1px ${theme.colors[borderColor]}`,
                     ].join(', '),   
                 ...style
             }}

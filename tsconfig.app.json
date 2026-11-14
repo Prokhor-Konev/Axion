@@ -28,6 +28,9 @@
       "@api/*": [
         "./src/api/*"
       ],
+      "@themes": [
+        "./src/themes/index.tsx"
+      ],
       "@assets/*": [
         "./src/assets/*"
       ],
