@@ -45,7 +45,7 @@
             background: var(--bg);
             border-radius: 8px;
             color: var(--stroke);
-            @include fs(base);
+            font-size: var(--base);
         }
 
         .input {

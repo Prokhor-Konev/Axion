@@ -1,5 +1,3 @@
-@import './variables';
-
 @font-face {
   font-family: 'Mandys Sketch';
   src: url('../assets/fonts/MandysSketch.ttf');
@@ -8,7 +6,6 @@
 }
 
 :root {
-
   // Light theme colors
   @media screen and (prefers-color-scheme:light),
   screen and (prefers-color-scheme:no-preference) {
@@ -37,6 +34,12 @@
     --warning: #F1955C;
     --danger: #FF4A4D;
   }
+
+  --xs: 12px,
+  --sm: 16px,
+  --base: 20px,
+  --lg: 32px,
+  --xl: 48px
 
   --family: 'Mandys Sketch',
   sans-serif;
@@ -69,7 +72,7 @@ body {
   padding: 0;
   box-sizing: border-box;
   font-family: var(--family);
-  @include fs(base);
+  font-size: var(--base);
 }
 
 .app-rough-icon {

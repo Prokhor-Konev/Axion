@@ -9,7 +9,11 @@
     flex-direction: column;
     gap: 0;
 
-    background: var(--bg);
+    background-color: var(--bg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+
     overflow: hidden;
 
     .window-menu-container {
@@ -59,7 +63,7 @@
                     }
 
                     .app-name {
-                        @include fs(base);
+                        font-size: var(--base);
                     }
                 }
 

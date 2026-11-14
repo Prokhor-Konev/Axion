@@ -4,6 +4,7 @@ import { RoughSVG } from 'react-rough-fiber';
 import { Outlet } from 'react-router-dom';
 import { v4 } from 'uuid';
 
+import brushesBackground from '@assets/backgrounds/brushes-background.svg';
 import { Icon } from '@icons/index';
 
 import { AppTabs, AppTabType } from './components/app-tabs';
@@ -36,7 +37,13 @@ export const AppLayout: React.FC = () => {
     }, [appRef])
 
     return (
-        <main ref={appRef} className={s.app}>
+        <main
+            ref={appRef}
+            className={s.app}
+            style={{
+                backgroundImage: `url(${brushesBackground})`
+            }}
+        >
             <section className={s['window-menu-container']}>
                 <div className={s['window-menu']}>
                     <div className={s['left-container']}>

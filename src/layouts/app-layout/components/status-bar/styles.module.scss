@@ -28,7 +28,7 @@
 
         .app-version {
             color: var(--stroke);
-            @include fs(xs)
+            font-size: var(--xs);
         }
     }
 }

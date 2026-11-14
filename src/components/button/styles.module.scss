@@ -32,7 +32,7 @@
 
     .button-children {
         z-index: 1;
-        @include fs(base);
+        font-size: var(--base);
         color: var(--stroke);
     }
 }
