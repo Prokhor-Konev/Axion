@@ -14,6 +14,7 @@ export const App: React.FC = () => {
 	const { type, setType } = useTheme();
 	const [value, setValue] = useState('');
 	const [isVisible, setIsVisble] = useState(false);
+	
 	return (
 		<main style={{ padding: 32, fontFamily: "sans-serif", display: 'flex', gap: 8, flexWrap: 'wrap' }}>
 			<h1>Axion</h1>

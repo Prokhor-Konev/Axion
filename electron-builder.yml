@@ -14,7 +14,7 @@ win:
   target:
     - 'nsis'
   artifactName: 'Axion-Setup-${version}.${ext}'
-  icon: 'build/icon.ico'
+  icon: 'resources/build/icon.ico'
 
 nsis:
   oneClick: false
@@ -25,21 +25,21 @@ nsis:
   installerLanguages:
     - ru_RU
   
-  installerIcon: 'build/icon.ico'
-  uninstallerIcon: 'build/icon.ico'
+  installerIcon: 'resources/build/icon.ico'
+  uninstallerIcon: 'resources/build/icon.ico'
 
   createStartMenuShortcut: true
   createDesktopShortcut: true
 
 extraResources:
   
-  - from: 'runtime'
+  - from: 'resources/runtime'
     to: 'runtime'
     filter:
       - '**/*'
   
   - from: 'java-src/target/axion-java.jar'
-    to: 'java/axion-java.jar'
+    to: 'axion-java.jar'
   
-  - from: 'build/icon.ico'
+  - from: 'resources/build/icon.ico'
     to: 'icon.ico'

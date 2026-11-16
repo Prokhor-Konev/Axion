@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 
 import { AppLayout } from '@layouts/app-layout';
-import { App } from '@src/App';
+import { HomePage } from '@pages/home-page';
 import { useTheme } from '@themes';
 
 
@@ -13,7 +13,7 @@ export const AppRouter: React.FC = () => {
     const routes = useMemo(() => (
         <Routes>
             <Route element={<AppLayout />}>
-                <Route index path="/" element={<App />} />
+                <Route index path="/" element={<HomePage />} />
                 <Route path="*" element={'Не нашлось :('} />
             </Route>
         </Routes>

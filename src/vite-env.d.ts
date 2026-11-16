@@ -1,22 +1,20 @@
 /// <reference types="vite/client" />
 
-interface JavaPingResult {
-    status: string;
-    message: string;
-    javaVersion: string;
-}
-
 interface Window {
     app: {
         getAppVersion: () => Promise<string>,
-        getJavaVersion: () => Promise<string>,
-        pingJava: () => Promise<JavaPingResult>,
         isPackaged: () => Promise<boolean>,
         window: {
             toggleMaximize: () => void,
             minimize: () => void,
             close: () => void,
             isMaximized: () => Promise<boolean>
+        },
+        api: {
+            execute<T extends Record<string, unknown>>(
+                path: string,
+                params?: Record<string, unknown>
+            ): Promise<ApiResponse<T>>;
         }
     }
 }

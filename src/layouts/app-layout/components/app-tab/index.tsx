@@ -26,7 +26,6 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
     }, [selected])
 
     const handleKeyDown = (e: KeyboardEvent) => {
-        console.log(data.title, e.key, e.ctrlKey);
         if (['w', 'W', 'ц', 'Ц'].includes(e.key) && e.ctrlKey) {
             e.preventDefault();
             e.stopPropagation();

@@ -1,13 +1,13 @@
 export interface ApiError {
     message: string;
-    stackTrace: string;
+    stackTrace: string | null;
 }
 
-interface ApiSuccess<T extends Record<string, any>> {
+interface ApiSuccess<T extends Record<string, unknown> | void> {
     id: string;
     success: true;
     code: "OK" | "WARN_OK";
-    data: T;
+    data: T extends void ? {} : T;
     error: null;
     warnings: ApiError[] | null;
 }
@@ -21,18 +21,11 @@ interface ApiFailure {
     warnings: null;
 }
 
-export type ApiResponse<T extends Record<string, any>> = ApiSuccess<T> | ApiFailure;
+export type ApiResponse<T extends Record<string, unknown> | void> = ApiSuccess<T> | ApiFailure;
 
-export interface ApiRequest<T extends Record<string, any>> {
+export interface ApiRequest<T extends Record<string, unknown>> {
     id: string;
     module: string;
     method: string;
     params: T;
 }
-
-export interface ApiMethod {
-    params: Record<string, any>;
-    data: Record<string, any>;
-}
-
-export type ApiStructure = Record<string, ApiMethod>;

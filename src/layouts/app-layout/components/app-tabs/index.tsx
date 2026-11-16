@@ -39,11 +39,16 @@ export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCre
     }, [activeTab])
 
     useEffect(() => {
+        console.log(tabSizes);
+    }, [tabSizes])
+
+    useEffect(() => {
         if (!scrollableRef.current) return;
+        handleTabResize('');
         const observer = new ResizeObserver(() => handleTabResize(''));
         observer.observe(scrollableRef.current);
         return () => observer.disconnect();
-    }, [scrollableRef.current])
+    }, [scrollableRef])
 
     useEffect(() => {
         window.addEventListener('keydown', handleKeyDown);
@@ -51,7 +56,6 @@ export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCre
     }, [activeTab, tabs])
 
     const handleKeyDown = (e: KeyboardEvent) => {
-        console.log(tabs);
         if (e.key === 'Tab' && e.ctrlKey && !e.shiftKey) {
             e.preventDefault();
             const currentIndex = tabs.findIndex(t => t.id === activeTab.id);
@@ -68,16 +72,14 @@ export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCre
 
     const handleTabResize = (id: string, size?: { width: number, height: number }) => {
         if (!scrollableRef.current) return;
-        if (size) tabSizes.current.set(id, size);
+        if (size !== undefined) tabSizes.current.set(id, size);
         else tabSizes.current.delete(id);
         let totalWidth = 16;
         for (const { width } of tabSizes.current.values()) totalWidth += width + 16;
         const { width } = scrollableRef.current.getBoundingClientRect();
         scrollableRef.current.offsetLeft
         const { offsetLeft, offsetTop } = scrollableRef.current;
-        if (totalWidth <= width) {
-            setAddButtonPos({ x: offsetLeft + totalWidth, y: offsetTop });
-        }
+        if (totalWidth <= width) setAddButtonPos({ x: offsetLeft + totalWidth, y: offsetTop });
         else setAddButtonPos({ x: offsetLeft + (width <= 33 ? 0 : width + 16), y: offsetTop });
     }
 

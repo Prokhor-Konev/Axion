@@ -1,5 +1,5 @@
 import { merge } from 'lodash';
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RoughSVG } from 'react-rough-fiber';
 
 import { NonPartial } from '@src/types';
@@ -136,11 +136,7 @@ export const RoughSurface: React.FC<Props> = ({
         return merge({ ...DEFAULT_STATES.normal }, { ...states?.normal ?? {} });
     }, [hover, focus, states])
 
-    useLayoutEffect(() => {
-
-    }, [])
-
-    useLayoutEffect(() => {
+    useEffect(() => {
         if (!ref.current || children === undefined) return;
         const updateSize = () => {
             if (!ref.current) return;

@@ -1,21 +1,17 @@
 package ru.axion;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import ru.axion.module.FileModule;
+import ru.axion.module.FilesModule;
 import ru.axion.module.SystemModule;
 import ru.axion.protocol.Dispatcher;
 import ru.axion.protocol.Request;
 import ru.axion.protocol.Response;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.security.InvalidKeyException;
 import java.util.List;
 
 public class App {
@@ -23,18 +19,23 @@ public class App {
         if (args.length < 1 || args[0] == null)
             throw new IllegalArgumentException("Не указан базовый путь для хранения данных");
 
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
+        try (
+                BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+                BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8))
+        ) {
             Path basePath = Paths.get(args[0]);
             Dispatcher dispatcher = new Dispatcher(List.of(
                     new SystemModule(),
-                    new FileModule(basePath)
+                    new FilesModule(basePath)
             ));
             String line;
             while ((line = reader.readLine()) != null) {
                 try {
                     Request req = Request.parse(line);
                     Response res = dispatcher.dispatch(req);
-                    System.out.println(res.toJSON());
+                    writer.write(res.toJSON());
+                    writer.newLine();
+                    writer.flush();
                 } catch (JsonProcessingException e) {
                     System.err.println(e.toString());
                 }
