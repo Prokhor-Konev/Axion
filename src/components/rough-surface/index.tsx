@@ -21,6 +21,8 @@ export interface RoughSurfaceState {
     randomSeed?: boolean;
     /** Скорость перерисовки линий фигуры */
     randomSpeed?: number;
+    /** Максимальное добавляемое к масштабу значение в `px` */
+    maxScaleOffset?: number;
     /** Коэффициент масштаба */
     scale?: number;
 }
@@ -61,6 +63,8 @@ interface Props {
     on?: Partial<Record<RoughSurfaceEvents, (...args: any[]) => void>>;
     /** Требуется ли поддержка фокуса на элементе */
     needFocus?: boolean;
+    /** Требуется ли поддержка наведения на элементе */
+    needHover?: boolean;
 }
 
 interface RoughOptions {
@@ -81,6 +85,7 @@ const DEFAULT_STATES: Record<RoughSurfaceStates, NonPartial<RoughSurfaceState>> 
         fill: 'gray',
         randomSeed: false,
         randomSpeed: 200,
+        maxScaleOffset: 0,
         scale: 1
     },
     hover: {
@@ -89,6 +94,7 @@ const DEFAULT_STATES: Record<RoughSurfaceStates, NonPartial<RoughSurfaceState>> 
         fill: 'gray',
         randomSeed: true,
         randomSpeed: 200,
+        maxScaleOffset: 16,
         scale: 1.1
     },
     focused: {
@@ -97,6 +103,7 @@ const DEFAULT_STATES: Record<RoughSurfaceStates, NonPartial<RoughSurfaceState>> 
         fill: 'gray',
         randomSeed: true,
         randomSpeed: 200,
+        maxScaleOffset: 16,
         scale: 1.1
     }
 }
@@ -114,7 +121,8 @@ export const RoughSurface: React.FC<Props> = ({
     rough,
     states,
     style,
-    needFocus = true
+    needFocus = false,
+    needHover = true
 }) => {
     const { theme } = useTheme();
 
@@ -131,10 +139,18 @@ export const RoughSurface: React.FC<Props> = ({
     const previousHover = useRef(hover);
 
     const state = useMemo<NonPartial<RoughSurfaceState>>(() => {
-        if (focus) return merge({ ...DEFAULT_STATES.focused }, { ...states?.focused ?? {} });
-        if (hover) return merge({ ...DEFAULT_STATES.hover }, { ...states?.hover ?? {} });
-        return merge({ ...DEFAULT_STATES.normal }, { ...states?.normal ?? {} });
-    }, [hover, focus, states])
+        const normal = merge({ ...DEFAULT_STATES.normal }, { ...states?.normal ?? {} });
+        if (focus && needFocus) return merge({ ...DEFAULT_STATES.focused }, { ...states?.focused ?? states?.hover ?? states?.normal ?? {} });
+        else if (focus && !needFocus) return normal;
+        if (hover && needHover) return merge({ ...DEFAULT_STATES.hover }, { ...states?.hover ?? states?.normal ?? {} });
+        return normal;
+    }, [hover, focus, states, needFocus, needHover])
+
+    const stateScale = useMemo(() => {
+        const maxSize = Math.max(size.width, size.height);
+        const computedScale = Math.max((maxSize + state.maxScaleOffset) / maxSize, 0);
+        return Math.min(computedScale, state.scale);
+    }, [state, size])
 
     useEffect(() => {
         if (!ref.current || children === undefined) return;
@@ -180,6 +196,7 @@ export const RoughSurface: React.FC<Props> = ({
     };
 
     const handlePointerEnter = () => {
+        if (!needHover) return;
         pointerInside.current = true;
         setHover(true);
     };
@@ -190,6 +207,7 @@ export const RoughSurface: React.FC<Props> = ({
     };
 
     const handleFocus = () => {
+        if (!needFocus) return;
         setFocus(true);
     };
 
@@ -221,7 +239,7 @@ export const RoughSurface: React.FC<Props> = ({
             tabIndex={needFocus ? 0 : -1}
             className={`${s.container} ${className ?? ''}`}
             style={{
-                transform: `scale(${state.scale})`,
+                transform: `scale(${stateScale})`,
                 width: size.width,
                 height: size.height,
                 background: theme.colors['bg'],

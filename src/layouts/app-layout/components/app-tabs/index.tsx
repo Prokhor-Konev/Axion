@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useShallow } from 'zustand/shallow';
+
+import { useAppTabsStore } from '@src/store/tabs.store';
 
 import { AddTabButton } from '../add-tab-button';
 import { AppTab } from '../app-tab';
@@ -13,34 +16,34 @@ export type AppTabType = {
     icon?: React.ReactNode;
     closable?: boolean;
     path: string;
-    filePath?: string;
 }
 
 type Props = {
-    tabs: AppTabType[];
-    onTabClose?: (tab: AppTabType) => void;
     onTabCreate?: () => void;
 }
 
-export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCreate }) => {
+export const AppTabs: React.FC<Props> = ({ onTabCreate }) => {
+    const { tabs: openedTabs, currentTabId, openTab, closeTab } = useAppTabsStore(useShallow(state => ({ ...state })));
+
     const location = useLocation();
     const navigate = useNavigate();
 
     const scrollableRef = useRef<HTMLDivElement>(null);
 
-    const tabs = useMemo(() => [...propsTabs].sort((a, b) => Number(b.kind === 'fixed') - Number(a.kind === 'fixed')), [propsTabs])
+    const tabs = useMemo(() => [...openedTabs].sort((a, b) => Number(b.kind === 'fixed') - Number(a.kind === 'fixed')), [openedTabs])
 
     const tabSizes = useRef<Map<string, { width: number, height: number }>>(new Map());
-    const [activeTab, setActiveTab] = useState(tabs.find(t => location.pathname === t.path) ?? tabs[0]);
     const [addButtonPos, setAddButtonPos] = useState<{ x: number, y: number }>({ x: 0, y: 0 });
+
+    const activeTab = useMemo(() => {
+        const openedTab = openedTabs.find(tab => tab.id === currentTabId);
+        if (!openedTab) return openedTabs[0];
+        return openedTab;
+    }, [currentTabId])
 
     useEffect(() => {
         if (activeTab.path !== location.pathname) navigate(activeTab.path);
     }, [activeTab])
-
-    useEffect(() => {
-        console.log(tabSizes);
-    }, [tabSizes])
 
     useEffect(() => {
         if (!scrollableRef.current) return;
@@ -60,13 +63,13 @@ export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCre
             e.preventDefault();
             const currentIndex = tabs.findIndex(t => t.id === activeTab.id);
             if ([-1, tabs.length - 1].includes(currentIndex)) return;
-            setActiveTab(tabs[currentIndex + 1]);
+            openTab(tabs[currentIndex + 1].id);
         }
         if (e.key === 'Tab' && e.ctrlKey && e.shiftKey) {
             e.preventDefault();
             const currentIndex = tabs.findIndex(t => t.id === activeTab.id);
             if ([-1, 0].includes(currentIndex)) return;
-            setActiveTab(tabs[currentIndex - 1]);
+            openTab(tabs[currentIndex - 1].id);
         }
     }
 
@@ -85,14 +88,14 @@ export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCre
 
     const handleTabClose = (tab: AppTabType, i: number) => {
         const filteredTabs = tabs.filter(t => t.kind !== 'fixed');
-        onTabClose?.(tab)
+        closeTab(tab.id)
         if (activeTab.id === tab.id) {
             if (i + 1 === filteredTabs.length && i > 0) {
-                setActiveTab(filteredTabs[i - 1]);
+                openTab(filteredTabs[i - 1].id);
             } else if (i + 1 < filteredTabs.length) {
-                setActiveTab(filteredTabs[i + 1]);
+                openTab(filteredTabs[i + 1].id);
             } else {
-                setActiveTab(tabs.filter(t => t.kind === 'fixed')[0])
+                openTab(tabs.filter(t => t.kind === 'fixed')[0].id)
             }
         }
         handleTabResize(tab.id)
@@ -106,7 +109,7 @@ export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCre
                         key={tab.id}
                         data={tab}
                         selected={activeTab.path === tab.path}
-                        onClick={() => setActiveTab(tab)}
+                        onClick={() => openTab(tab.id)}
                     />
                 ))}
             </div>
@@ -116,7 +119,7 @@ export const AppTabs: React.FC<Props> = ({ tabs: propsTabs, onTabClose, onTabCre
                         key={tab.id}
                         data={tab}
                         selected={activeTab.path === tab.path}
-                        onClick={() => setActiveTab(tab)}
+                        onClick={() => openTab(tab.id)}
                         onClose={() => handleTabClose(tab, i)}
                         onResize={size => handleTabResize(tab.id, size)}
                     />

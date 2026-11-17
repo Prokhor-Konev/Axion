@@ -40,17 +40,14 @@ export const Button: React.FC<Props> = ({
                     color: type !== 'secondary' ? 'stroke' : color,
                     fill: color,
                     stroke: color,
-                    scale: 1.1,
-                    randomSeed: true
                 },
                 focused: {
                     color: type !== 'secondary' ? 'stroke' : color,
                     fill: color,
                     stroke: color,
-                    scale: 1.1,
-                    randomSeed: true
                 }
             }}
+            needFocus
         >
             <Text borderColor={type === 'primary' ? 'bg' : 'transparent'}>{children}</Text>
         </RoughSurface>

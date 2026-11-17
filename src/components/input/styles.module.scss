@@ -1,4 +1,3 @@
-
 .container {
     width: 100%;
     height: 48px;
@@ -18,7 +17,7 @@
 
     .input-wrapper {
         width: 100%;
-        height: 32px;
+        height: 48px;
         position: relative;
         z-index: 0;
 
@@ -28,7 +27,7 @@
 
         .background {
             width: 100%;
-            height: 32px;
+            height: 48px;
             position: absolute;
             left: 0;
             top: 0;
@@ -55,9 +54,10 @@
             }
         }
 
+        .inner-text,
         .inner-button {
             width: fit-content;
-            height: 32px;
+            height: 48px;
             position: absolute;
             top: 0;
             right: 0;

@@ -1,0 +1,137 @@
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 64px;
+
+    .content {
+        flex: 1 0 auto;
+        min-width: 0;
+        max-width: 1096px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+    }
+}
+
+.header {
+    flex: 0 0 128px;
+    width: 100%;
+    height: 128px;
+    min-height: 128px;
+    max-height: 128px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    transition: .2s linear all;
+
+    .title {
+        flex: 0 0 auto;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 0;
+        max-height: 64px;
+        font-size: var(--xl);
+        user-select: none;
+    }
+
+    .search-container {
+        flex: 1 0 48px;
+        width: 100%;
+        min-height: 48px;
+        max-height: 48px;
+        min-width: 0;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        .search-field {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .controls-container {
+            flex: 0 0 auto;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+    }
+}
+
+.projects-container {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+
+    .title {
+        flex: 0 0 auto;
+        min-height: 0;
+        display: flex;
+        align-self: start;
+        user-select: none;
+    }
+
+    .projects-grid {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        transition: .2s linear all;
+
+        &.first-project {
+            align-items: center;
+            justify-content: center;
+
+            .project-card {
+                flex-direction: column-reverse;
+
+                .add-button-text {
+                    max-width: unset;
+                    white-space: nowrap;
+                    font-size: var(--lg);
+                }
+            }
+        }
+
+        .project-card {
+            width: 256px;
+            height: 384px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            transition: .2s linear all;
+
+            .add-button-text {
+                max-width: 128px;
+                user-select: none;
+                transition: .2s linear all;
+            }
+        }
+    }
+}
+
+.search-empty {
+    width: 100%;
+    color: var(--gray-1);
+}

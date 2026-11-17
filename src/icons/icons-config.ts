@@ -1,9 +1,16 @@
-import { Home, Icon, Maximize, Minimize, Minus, Plus, X } from 'react-feather';
+import React from 'react';
+import {
+    Edit2, ExternalLink, Grid, Home, Icon, List, Maximize, Minimize, Minus, Plus, Search, Trash2, X
+} from 'react-feather';
 
 import { Themes } from '@themes';
 
+import { SortAscending } from './icons-svgs/SortAscending';
 
-type ConfigType<T extends string> = Record<T, Partial<Record<keyof Themes, Icon | string>>>
+
+type CommonConfigItem = Record<keyof Themes, Icon | string | React.FC> & { type?: 'ant' | 'feather' | 'path' };
+
+type ConfigType<T extends string> = Record<T, Partial<CommonConfigItem>>
 
 const CONFIG = {
     'caption-close': { dark: X, light: X },
@@ -12,7 +19,14 @@ const CONFIG = {
     'caption-restore': { dark: Minimize, light: Minimize },
     'home': { dark: Home, light: Home },
     'plus': { dark: Plus, light: Plus },
-    'app-logo': { dark: 'logos/app-logo-dark.svg', light: 'logos/app-logo-light.svg' }
+    'grid': { dark: Grid, light: Grid },
+    'list': { dark: List, light: List },
+    'sort-asc': { dark: SortAscending, light: SortAscending },
+    'app-logo': { dark: 'logos/app-logo-dark.svg', light: 'logos/app-logo-light.svg' },
+    'search': { dark: Search, light: Search },
+    'open-tab': { dark: ExternalLink, light: ExternalLink },
+    'trash': { dark: Trash2, light: Trash2 },
+    'edit': { dark: Edit2, light: Edit2 }
 } satisfies ConfigType<string>
 
 export type AvailableIcons = keyof typeof CONFIG;

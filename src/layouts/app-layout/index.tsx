@@ -1,13 +1,14 @@
 import type React from "react";
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { RoughSVG } from 'react-rough-fiber';
 import { Outlet } from 'react-router-dom';
-import { v4 } from 'uuid';
+import { useShallow } from 'zustand/shallow';
 
 import brushesBackground from '@assets/backgrounds/brushes-background.svg';
 import { Icon } from '@icons/index';
+import { useAppTabsStore } from '@src/store/tabs.store';
 
-import { AppTabs, AppTabType } from './components/app-tabs';
+import { AppTabs } from './components/app-tabs';
 import { CaptionButtons } from './components/caption-buttons';
 import { StatusBar } from './components/status-bar';
 import s from './styles.module.scss';
@@ -18,12 +19,10 @@ export const AppLayout: React.FC = () => {
 
     const [windowSize, setWindowSize] = useState({ width: window.innerWidth, height: window.innerHeight });
 
-    const [tabs, setTabs] = useState<AppTabType[]>([
-        { id: v4(), path: '/projects/1', kind: 'project', closable: true, title: 'Проект №1' },
-        { id: v4(), path: '/projects/2', kind: 'project', closable: true, title: 'Проект №2' },
-        { id: 'home-tab', path: '/', kind: 'fixed', icon: <Icon type="home" size={24} borderColor="bg" />, title: 'Главная' },
-        { id: v4(), path: '/projects/3', kind: 'project', closable: true, title: 'Проект №3' },
-    ])
+    const { initialize, initialized } = useAppTabsStore(useShallow(state => ({ ...state })));
+
+
+    useEffect(() => void initialize(), [])
 
     useLayoutEffect(() => {
         if (!appRef.current) return;
@@ -35,6 +34,8 @@ export const AppLayout: React.FC = () => {
         observer.observe(appRef.current);
         return () => observer.disconnect();
     }, [appRef])
+
+    if (!initialized) return;
 
     return (
         <main
@@ -52,17 +53,7 @@ export const AppLayout: React.FC = () => {
                             <div className={s['app-name']}>Axion</div>
                         </div>
                         <div className={s['tab-container']}>
-                            <AppTabs
-                                tabs={tabs}
-                                onTabCreate={() => setTabs(p => p.concat([{
-                                    id: v4(),
-                                    kind: 'project',
-                                    path: v4(),
-                                    closable: true,
-                                    title: `Проект №${p.length + 1}`
-                                }]))}
-                                onTabClose={tab => setTabs(p => p.filter(t => t.id !== tab.id))}
-                            />
+                            <AppTabs />
                         </div>
                     </div>
                     <CaptionButtons />

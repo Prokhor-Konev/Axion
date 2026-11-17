@@ -1,9 +1,9 @@
-import type React from "react";
-import { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RoughSVG } from 'react-rough-fiber';
 import { v4 } from 'uuid';
 
 import s from './styles.module.scss';
+
 
 type CommonProps = {
     label?: string;
@@ -12,7 +12,8 @@ type CommonProps = {
     type?: 'text' | 'number' | 'date';
     placeholder?: string;
     invalid?: boolean;
-    innerButton?: string;
+    innerText?: string;
+    innerButton?: React.ReactNode;
 }
 
 type OnValue<T = string> = {
@@ -28,13 +29,14 @@ type DateProps = { type: 'date' } & OnValue<Date>;
 
 type Props = CommonProps & (TextProps | NumberProps | DateProps);
 
-const BORDER_RADIUS = 16;
+const BORDER_RADIUS = 12;
+const INPUT_HEIGHT = 48;
 
 export const Input: React.FC<Props> = (props: Props) => {
-    const { type, invalid = false, label, placeholder, value, onChange, innerButton, labelWidth, width } = props;
+    const { type, invalid = false, label, placeholder, value, onChange, innerText, labelWidth, width, innerButton } = props;
 
     const ref = useRef<HTMLInputElement>(null);
-    const innerButtonRef = useRef<HTMLDivElement>(null);
+    const innerTextRef = useRef<HTMLDivElement>(null);
 
     const [bgWidth, setBgWidth] = useState<number | null>(null);
     const [innerPadding, setInnerPadding] = useState<number | null>(null);
@@ -52,25 +54,21 @@ export const Input: React.FC<Props> = (props: Props) => {
         applyWidth(ref.current);
         const resizeObserver = new ResizeObserver(() => applyWidth(ref.current));
         resizeObserver.observe(ref.current);
-        return () => {
-            resizeObserver.disconnect();
-        }
-    }, [ref])
+        return () => resizeObserver.disconnect();
+    }, [ref, innerPadding])
 
     useEffect(() => {
-        if (!innerButton) return setInnerPadding(null);
-        if (!innerButtonRef.current) return setInnerPadding(null);
+        if (!innerText && !innerButton) return setInnerPadding(null);
+        if (!innerTextRef.current) return setInnerPadding(null);
         const applyWidth = (el: HTMLDivElement | null) => {
             if (!el) return setInnerPadding(null);
             setInnerPadding(el.getBoundingClientRect().width);
         }
-        applyWidth(innerButtonRef.current);
-        const resizeObserver = new ResizeObserver(() => applyWidth(innerButtonRef.current));
-        resizeObserver.observe(innerButtonRef.current);
-        return () => {
-            resizeObserver.disconnect();
-        }
-    }, [innerButton, innerButtonRef])
+        applyWidth(innerTextRef.current);
+        const resizeObserver = new ResizeObserver(() => applyWidth(innerTextRef.current));
+        resizeObserver.observe(innerTextRef.current);
+        return () => resizeObserver.disconnect();
+    }, [innerText, innerButton, innerTextRef])
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         switch (type) {
@@ -112,18 +110,18 @@ export const Input: React.FC<Props> = (props: Props) => {
                         }}
                     >
                         <svg
-                            viewBox={`0 0 ${bgWidth} 32`}
+                            viewBox={`0 0 ${bgWidth} ${INPUT_HEIGHT}`}
                             overflow='visible'
                             xmlns="http://www.w3.org/2000/svg"
                             width={bgWidth}
-                            height={32}
+                            height={INPUT_HEIGHT}
                             color={`var(--${focused ? 'accent' : hovered ? 'accent-1' : invalid ? 'danger' : 'stroke'})`}
                             stroke={'currentColor'}
                             fill={'var(--bg)'}
                         >
                             <path
                                 strokeWidth={2}
-                                d={`M 0 ${BORDER_RADIUS} Q 0 0 ${BORDER_RADIUS} 0 L ${bgWidth - BORDER_RADIUS} 0 Q ${bgWidth} 0 ${bgWidth} ${BORDER_RADIUS} L ${bgWidth} ${32 - BORDER_RADIUS} Q ${bgWidth} ${32} ${bgWidth - BORDER_RADIUS} ${32} L ${BORDER_RADIUS} ${32} Q 0 ${32} 0 ${32 - BORDER_RADIUS} L 0 ${BORDER_RADIUS} 'Z'`}
+                                d={`M 0 ${BORDER_RADIUS} Q 0 0 ${BORDER_RADIUS} 0 L ${bgWidth - BORDER_RADIUS} 0 Q ${bgWidth} 0 ${bgWidth} ${BORDER_RADIUS} L ${bgWidth} ${INPUT_HEIGHT - BORDER_RADIUS} Q ${bgWidth} ${INPUT_HEIGHT} ${bgWidth - BORDER_RADIUS} ${INPUT_HEIGHT} L ${BORDER_RADIUS} ${INPUT_HEIGHT} Q 0 ${INPUT_HEIGHT} 0 ${INPUT_HEIGHT - BORDER_RADIUS} L 0 ${BORDER_RADIUS} 'Z'`}
                             />
                         </svg>
                     </RoughSVG>
@@ -141,10 +139,10 @@ export const Input: React.FC<Props> = (props: Props) => {
                     onBlur={() => setFocused(false)}
                     style={{ paddingRight: (innerPadding ?? 0) + 16 }}
                 />
-                {innerButton
+                {innerText
                     ? <div
-                        ref={innerButtonRef}
-                        className={`${s['inner-button']} ${hovered && s.hover} ${focused && s.focus}`}
+                        ref={innerTextRef}
+                        className={`${s['inner-text']} ${hovered && s.hover} ${focused && s.focus}`}
                     >
                         <RoughSVG
                             options={{
@@ -156,17 +154,26 @@ export const Input: React.FC<Props> = (props: Props) => {
                             }}
                         >
                             <svg
-                                viewBox="0 0 2 32"
+                                viewBox={`0 0 2 ${INPUT_HEIGHT}`}
                                 overflow='visible'
                                 width={2}
-                                height={32}
+                                height={INPUT_HEIGHT}
                                 color={`var(--${focused ? 'accent' : hovered ? 'accent-1' : invalid ? 'danger' : 'stroke'})`}
                                 stroke="currentColor"
                                 fill="currentColor"
                             >
-                                <path strokeWidth={2} d="M 0 0 L 0 32 Z" />
+                                <path strokeWidth={2} d={`M 0 0 L 0 ${INPUT_HEIGHT} Z`} />
                             </svg>
                         </RoughSVG>
+                        {innerText}
+                    </div>
+                    : null
+                }
+                {innerButton && !innerText
+                    ? <div
+                        ref={innerTextRef}
+                        className={s['inner-button']}
+                    >
                         {innerButton}
                     </div>
                     : null

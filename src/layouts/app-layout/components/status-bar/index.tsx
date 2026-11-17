@@ -24,6 +24,7 @@ export const StatusBar: React.FC = () => {
                 renderPath={s => <path d={`M 0 0 L ${s.width} 0F`} />}
                 className={s.divider}
                 backgroundClassName={s['divider-line-container']}
+                needHover={false}
             >
                 <div style={{ width: 'calc(100vw - 24px)', height: 2 }} />
             </RoughSurface>

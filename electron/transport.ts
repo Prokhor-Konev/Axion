@@ -46,17 +46,18 @@ export class Transport {
 
     private handleMessageRecieve = (message: string) => {
         let response: ApiResponse<any>;
-
+        
         try {
             response = JSON.parse(message);
         } catch { return; }
-
+        
         if (!response.id) return;
-
+        
         const pending = this.pending.get(response.id);
         if (!pending) return;
         clearTimeout(pending.timeout);
         this.pending.delete(response.id);
+        console.log(`\x1b[034m[AXION JAVA]\x1b[0m Ответ: ${JSON.stringify(response)}`);
         pending.resolve(response);
     }
 
@@ -79,6 +80,7 @@ export class Transport {
             this.pending.set(id, { resolve, timeout });
 
             try {
+                console.log(`\x1b[034m[AXION JAVA]\x1b[0m Запрос: ${JSON.stringify(request)}`)
                 this.java.send(JSON.stringify(request))
             } catch (e) {
                 const pending = this.pending.get(id);

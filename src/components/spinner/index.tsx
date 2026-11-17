@@ -49,9 +49,8 @@ export const Loader: React.FC<Props> = ({ loading, type = 'spin', size = 24, chi
                                 rough={{ fillWeight: 0 }}
                                 states={{
                                     normal: { randomSeed: true },
-                                    hover: { scale: 1, randomSeed: true }
                                 }}
-                                needFocus={false}
+                                needHover={false}
                                 renderPath={({ width, height }) => (
                                     <path
                                         stroke='var(--accent)'

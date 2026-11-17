@@ -13,7 +13,7 @@
   --xl: 48px;
 
   --family: 'Mandys Sketch',
-  sans-serif;
+    sans-serif;
 }
 
 #root {
@@ -55,4 +55,18 @@ body {
   svg {
     transition: .2s ease all;
   }
+
+}
+
+.ant-icon * {
+  color: inherit;
+  width: inherit;
+  height: inherit;
+  font-size: inherit;
+  opacity: 1;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-1) transparent;
 }

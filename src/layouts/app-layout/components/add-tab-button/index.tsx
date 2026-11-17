@@ -24,8 +24,13 @@ export const AddTabButton: React.FC<Props> = ({ onClick }) => {
                 normal: {
                     fill: 'transparent',
                     stroke: 'transparent'
+                },
+                hover: {
+                    fill: 'gray',
+                    stroke: 'gray'
                 }
             }}
+            needFocus
             renderPath={'circle'}
             on={{
                 hovered: () => togglePlusRandom('hover'),

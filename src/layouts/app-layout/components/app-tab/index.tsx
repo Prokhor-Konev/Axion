@@ -26,7 +26,7 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
     }, [selected])
 
     const handleKeyDown = (e: KeyboardEvent) => {
-        if (['w', 'W', 'ц', 'Ц'].includes(e.key) && e.ctrlKey) {
+        if (['w', 'ц'].includes(e.key.toLowerCase()) && e.ctrlKey) {
             e.preventDefault();
             e.stopPropagation();
             onClose?.();
@@ -41,14 +41,6 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
                 normal: {
                     fill: selected ? 'accent' : 'gray',
                     stroke: selected ? 'accent' : 'gray'
-                },
-                hover: {
-                    fill: selected ? 'accent' : 'gray',
-                    stroke: selected ? 'accent' : 'gray'
-                },
-                focused: {
-                    fill: selected ? 'accent' : 'gray',
-                    stroke: selected ? 'accent' : 'gray'
                 }
             }}
             padding={'0 8px'}
@@ -58,6 +50,7 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
                 click: () => onClick?.(),
                 resize: onResize
             }}
+            needFocus
         >
             {data.icon
                 ? <div className={s['tab-icon']}>{data.icon}</div>
@@ -91,14 +84,9 @@ export const AppTab: React.FC<Props> = ({ data, selected, onClick, onClose, onRe
                         hover: {
                             fill: selected ? 'bg' : 'transparent',
                             stroke: selected ? 'bg' : 'transparent',
-                        },
-                        focused: {
-                            fill: 'transparent',
-                            stroke: 'transparent'
                         }
                     }}
                     style={{ background: 'transparent' }}
-                    needFocus={false}
                 >
                     <Icon
                         type='caption-close'

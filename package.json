@@ -12,18 +12,22 @@
     "dist:win": "npm run build && electron-builder --win nsis"
   },
   "dependencies": {
-    "motion": "14.4.0",
+    "@ant-design/icons": "6.3.4",
     "lodash": "4.18.1",
+    "moment": "2.31.0",
+    "motion": "14.4.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-feather": "2.0.10",
     "react-reconciler": "0.31.0",
     "react-rough-fiber": "0.0.8",
     "react-router-dom": "7.18.4",
-    "uuid": "^14.0.3"
+    "uuid": "14.0.3",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@redux-devtools/extension": "4.0.1",
     "@types/lodash": "4.17.26",
     "@types/node": "24.19.2",
     "@types/react": "19.2.18",

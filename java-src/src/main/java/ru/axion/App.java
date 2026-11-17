@@ -1,7 +1,7 @@
 package ru.axion;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import ru.axion.module.FilesModule;
+import ru.axion.module.ProjectsModule;
 import ru.axion.module.SystemModule;
 import ru.axion.protocol.Dispatcher;
 import ru.axion.protocol.Request;
@@ -26,7 +26,7 @@ public class App {
             Path basePath = Paths.get(args[0]);
             Dispatcher dispatcher = new Dispatcher(List.of(
                     new SystemModule(),
-                    new FilesModule(basePath)
+                    new ProjectsModule(basePath)
             ));
             String line;
             while ((line = reader.readLine()) != null) {

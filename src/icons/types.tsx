@@ -1,3 +1,5 @@
+import { CSSProperties } from 'react';
+
 import { AvailableColors } from '@themes';
 
 import { AvailableIcons } from './icons-config';
@@ -15,4 +17,6 @@ export interface IconProps {
     randomSeedInterval?: number;
     /** Цвет обводки иконки (По умолчанию: `transparent`) */
     borderColor?: AvailableColors;
+    /** Стили для иконки */
+    style?: CSSProperties
 }

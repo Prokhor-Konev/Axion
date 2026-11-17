@@ -15,10 +15,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class FilesModule implements AxionModule {
+public class ProjectsModule implements AxionModule {
     private final Path projectsDirectory;
 
-    public FilesModule(Path baseDirectory) {
+    public ProjectsModule(Path baseDirectory) {
         this.projectsDirectory = baseDirectory.resolve("projects");
         try {
             Files.createDirectories(this.projectsDirectory);
@@ -42,7 +42,7 @@ public class FilesModule implements AxionModule {
     }
 
     @SuppressWarnings("unused")
-    @AxionHandler(moduleName = "files", methodName = "projects/fetch")
+    @AxionHandler(moduleName = "projects", methodName = "fetch")
     public Response fetchProjects(Request req) {
         ServiceRes<List<Path>> files = FileService.getJSONFilesList(this.projectsDirectory);
         if (files.hasError()) throw new RuntimeException(files.error().message(), files.error().cause());
@@ -57,7 +57,7 @@ public class FilesModule implements AxionModule {
     }
 
     @SuppressWarnings("unused")
-    @AxionHandler(moduleName = "files", methodName = "projects/get")
+    @AxionHandler(moduleName = "projects", methodName = "get")
     public Response getProject(Request req) {
         Path projectPath = getProjectPath(req);
         ServiceRes<Project> project = FileService.getProject(projectPath);
@@ -66,7 +66,7 @@ public class FilesModule implements AxionModule {
     }
 
     @SuppressWarnings("unused")
-    @AxionHandler(moduleName = "files", methodName = "projects/create")
+    @AxionHandler(moduleName = "projects", methodName = "create")
     public Response createProject(Request req) {
         String projectName = req.params() != null
                 ? (String) req.params().getOrDefault("name", null)
@@ -78,7 +78,7 @@ public class FilesModule implements AxionModule {
     }
 
     @SuppressWarnings("unused")
-    @AxionHandler(moduleName = "files", methodName = "projects/delete")
+    @AxionHandler(moduleName = "projects", methodName = "delete")
     public Response deleteProject(Request req) {
         Path projectPath = getProjectPath(req);
         ServiceRes<Boolean> deleteRes = FileService.deleteFile(projectPath);
@@ -88,7 +88,7 @@ public class FilesModule implements AxionModule {
     }
 
     @SuppressWarnings("unused")
-    @AxionHandler(moduleName = "files", methodName = "projects/update")
+    @AxionHandler(moduleName = "projects", methodName = "update")
     public Response updateProject(Request req) {
         Path projectPath = getProjectPath(req);
         Map<String, Object> params = new HashMap<>(req.params());

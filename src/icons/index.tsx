@@ -7,24 +7,37 @@ import { ICONS_CONFIG } from './icons-config';
 import { IconProps } from './types';
 
 
-export const Icon: React.FC<IconProps> = ({ type, borderColor = 'transparent', size = 24, randomSeed, color, randomSeedInterval }) => {
+export const Icon: React.FC<IconProps> = ({
+    type,
+    borderColor = 'transparent',
+    size = 24,
+    randomSeed,
+    color,
+    randomSeedInterval,
+    style
+}) => {
     const { type: themeType, theme } = useTheme();
     const [seed, setSeed] = useState(2);
 
     const getIcon = () => {
         const configIcon = ICONS_CONFIG[type][themeType];
+        const iconType = ICONS_CONFIG[type].type;
         if (!configIcon) return null;
-        if (typeof configIcon === 'string') {
+        if (typeof configIcon === 'string' || iconType === 'path' && typeof configIcon === 'string') {
             return <img
                 draggable={false}
                 className='app-rough-icon'
-                style={{ width: size, height: size, userSelect: 'none' }}
+                style={{ width: size, height: size, userSelect: 'none', ...style }}
                 src={import.meta.resolve(`/src/assets/${configIcon}`)}
                 alt={configIcon}
             />
         }
         const IconComponent = configIcon;
-        return <IconComponent color={color ?? theme.colors.stroke} size={size} />
+        if (iconType === 'ant') return <IconComponent
+            style={{ fontSize: size, color: color ?? theme.colors.stroke, width: size, height: size, ...style }}
+            className={'ant-icon'}
+        />
+        return <IconComponent color={color ?? theme.colors.stroke} size={size} style={style} />
     }
 
     useEffect(() => {
@@ -52,8 +65,9 @@ export const Icon: React.FC<IconProps> = ({ type, borderColor = 'transparent', s
                     : undefined,
             }}
             options={{
-                roughness: 1,
+                roughness: ICONS_CONFIG[type].type === 'ant' ? 16 : 1,
                 bowing: 2,
+                fillStyle: ICONS_CONFIG[type].type === 'ant' ? 'solid' : undefined,
                 seed
             }}
         >
