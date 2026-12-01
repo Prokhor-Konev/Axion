@@ -5,13 +5,45 @@ export interface ProjectDTO {
     settings: ProjectSettingsDTO | null;
     createdAt: string;
     updatedAt: string;
-    model: ProjectModelDTO | null;
+    model: StructureModel;
     results: ProjectResultsDTO | null;
 };
 
 export interface ProjectSettingsDTO { };
 
-export interface ProjectModelDTO { };
+export interface StructureModel {
+    nodes: StructureNode[];
+    bars: StructureBar[];
+    supports: StructureSupport[];
+    forces: StructureForce[];
+    distributedLoads: StructureDistributedLoad[];
+};
+
+export interface StructureNode {
+    id: string;
+    x: number;
+    number: number;
+}
+export interface StructureBar {
+    id: string;
+    startNodeId: string;
+    endNodeId: string;
+    number: number;
+}
+export interface StructureSupport {
+    id: string;
+    nodeId: string;
+}
+export interface StructureForce {
+    id: string;
+    nodeId: string;
+    value: number;
+}
+export interface StructureDistributedLoad {
+    id: string;
+    barId: string;
+    value: number;
+}
 
 export interface ProjectResultsDTO { };
 

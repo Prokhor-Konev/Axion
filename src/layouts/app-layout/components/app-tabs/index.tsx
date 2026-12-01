@@ -4,7 +4,6 @@ import { useShallow } from 'zustand/shallow';
 
 import { useAppTabsStore } from '@src/store/tabs.store';
 
-import { AddTabButton } from '../add-tab-button';
 import { AppTab } from '../app-tab';
 import s from './styles.module.scss';
 
@@ -132,7 +131,7 @@ export const AppTabs: React.FC<Props> = ({ onTabCreate }) => {
                     top: addButtonPos.y
                 }}
             >
-                <AddTabButton onClick={onTabCreate} />
+                {/* <AddTabButton onClick={onTabCreate} /> */}
             </div>
         </div>
     )

@@ -36,11 +36,14 @@ export interface RoughSurfaceSize {
 
 export type RoughSurfaceEvents = 'hovered' | 'focused' | 'unhovered' | 'blured' | 'click' | 'mount' | 'resize' | 'keydown';
 
+const RENDER_PATH_TYPES = ['rect', 'circle', 'line', 'rect-top-round'] as const;
+type SurfaceRenderPathes = typeof RENDER_PATH_TYPES[number];
+
 interface Props {
     /** Базовый размер подложки */
     baseSize?: RoughSurfaceSize;
     /** Фигура для отрисовки. Заготовленный `rect` или собственный path */
-    renderPath: 'rect' | 'circle' | ((size: RoughSurfaceSize) => React.ReactNode);
+    renderPath: SurfaceRenderPathes | ((size: RoughSurfaceSize) => React.ReactNode);
     /** Border radius для заготовленного `rect` */
     radius?: number;
     /** Отступ внтури контейнера */
@@ -237,7 +240,7 @@ export const RoughSurface: React.FC<Props> = ({
     return (
         <div
             tabIndex={needFocus ? 0 : -1}
-            className={`${s.container} ${className ?? ''}`}
+            className={`${s.container} ${className ?? ''} ${!needHover ? s['no-hover'] : ''} ${!needFocus ? s['no-focus'] : ''}`}
             style={{
                 transform: `scale(${stateScale})`,
                 width: size.width,
@@ -274,12 +277,35 @@ export const RoughSurface: React.FC<Props> = ({
                     fill={state.fill !== 'transparent' ? theme.colors[state.fill] : 'transparent'}
                 >
                     {renderShape === 'rect'
-                        ? < path
-                            strokeWidth={2}
-                            d={`M 0 ${radius} Q 0 0 ${radius} 0 L ${size.width - radius} 0 Q ${size.width} 0 ${size.width} ${radius} L ${size.width} ${size.height - radius} Q ${size.width} ${size.height} ${size.width - radius} ${size.height} L ${radius} ${size.height} Q 0 ${size.height} 0 ${size.height - radius} L 0 ${radius}Z`}
-                        />
-                        : renderShape === 'circle'
-                            ? <path strokeWidth={2} d={`
+                        ? <path strokeWidth={2} d={`
+                            M 0 ${radius} 
+                            Q 0 0 ${radius} 0 
+                            L ${size.width - radius} 0 
+                            Q ${size.width} 0 ${size.width} ${radius} 
+                            L ${size.width} ${size.height - radius} 
+                            Q ${size.width} ${size.height} ${size.width - radius} ${size.height} 
+                            L ${radius} ${size.height} 
+                            Q 0 ${size.height} 0 ${size.height - radius} 
+                            L 0 ${radius} 
+                            Z
+                        `} />
+                        : null
+                    }
+                    {renderShape === 'rect-top-round'
+                        ? <path strokeWidth={2} d={`
+                            M 0 ${radius} 
+                            Q 0 0 ${radius} 0 
+                            L ${size.width - radius} 0 
+                            Q ${size.width} 0 ${size.width} ${radius} 
+                            L ${size.width} ${size.height} 
+                            L ${0} ${size.height} 
+                            L 0 ${radius} 
+                            Z
+                        `} />
+                        : null
+                    }
+                    {renderShape === 'circle'
+                        ? <path strokeWidth={2} d={`
                                 M 0 ${size.height / 2} 
                                 Q 0 0 ${size.width / 2} 0
                                 Q ${size.width} 0 ${size.width} ${size.height / 2}
@@ -287,7 +313,19 @@ export const RoughSurface: React.FC<Props> = ({
                                 Q 0 ${size.height} 0 ${size.height / 2}
                                 Z   
                             `} />
-                            : renderShape(size)
+                        : null
+                    }
+                    {renderShape === 'line'
+                        ? <path
+                            strokeWidth={2}
+                            d={`M 0 ${size.height} L ${size.width} ${size.height} Z`}
+                        />
+                        : null
+                    }
+
+                    {typeof renderShape !== 'string'
+                        ? renderShape(size)
+                        : null
                     }
                 </svg>
             </RoughSVG>

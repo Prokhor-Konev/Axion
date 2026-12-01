@@ -2,6 +2,7 @@ import { ProjectsApi } from '@api/projects-api';
 import { ProjectCreateDTO, ProjectDTO, ProjectUpdateDTO } from '@api/projects-api/types';
 
 import { createStoreHook } from './create-store-hook';
+import { dispatchErrors, dispatchWarnings } from './toasts.store';
 
 
 export const useProjectsStore = createStoreHook<{
@@ -10,41 +11,53 @@ export const useProjectsStore = createStoreHook<{
 }>()(() => ({
     projects: [],
     currentProject: null
-}), ({ set }, dispatch) => ({
+}), ({ set }) => ({
     fetch: async () => {
         const response = await ProjectsApi.fetch();
         if (response.success) {
             set({ projects: response.data.projects });
-            if (response.warnings) dispatch.warnings(response.warnings);
-        } else dispatch.errors(response.error);
+            if (response.warnings) dispatchWarnings(response.warnings);
+        } else dispatchErrors(response.error);
     },
     get: async (id: string) => {
         const response = await ProjectsApi.get(id);
         if (response.success) {
-            set({ projects: [] });
-            if (response.warnings) dispatch.warnings(response.warnings);
-        } else dispatch.errors(response.error);
+            set({ currentProject: response.data.project });
+            if (response.warnings) dispatchWarnings(response.warnings);
+        } else dispatchErrors(response.error);
     },
     create: async (params: ProjectCreateDTO) => {
         const response = await ProjectsApi.create(params);
         if (response.success) {
             set(state => ({ projects: state.projects.concat(response.data.project) }));
-            if (response.warnings) dispatch.warnings(response.warnings);
-        } else dispatch.errors(response.error);
+            if (response.warnings) dispatchWarnings(response.warnings);
+        } else dispatchErrors(response.error);
     },
     updateMeta: async (params: ProjectUpdateDTO) => {
         const response = await ProjectsApi.update(params);
         if (response.success) {
-            set({ projects: [] });
-            if (response.warnings) dispatch.warnings(response.warnings);
-        } else dispatch.errors(response.error);
+            set(state => ({
+                projects: state.projects.map(p => p.id === params.id
+                    ? { ...p, name: params.name || p.name, previewUrl: params.previewUrl || p.previewUrl }
+                    : { ...p }
+                ),
+                currentProject: state.currentProject?.id === params.id
+                    ? {
+                        ...state.currentProject,
+                        name: params.name || state.currentProject,
+                        previewUrl: params.previewUrl || state.currentProject.previewUrl
+                    } as ProjectDTO
+                    : state.currentProject
+            }));
+            if (response.warnings) dispatchWarnings(response.warnings);
+        } else dispatchErrors(response.error);
     },
     delete: async (id: string) => {
         const response = await ProjectsApi.delete(id);
         if (response.success) {
             set(state => ({ projects: state.projects.filter(p => p.id !== id) }));
-            if (response.warnings) dispatch.warnings(response.warnings);
-        } else dispatch.errors(response.error);
+            if (response.warnings) dispatchWarnings(response.warnings);
+        } else dispatchErrors(response.error);
     }
 }));
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import {
-    Edit2, ExternalLink, Grid, Home, Icon, List, Maximize, Minimize, Minus, Plus, Search, Trash2, X
+    AlertTriangle, CheckCircle, ChevronDown, Edit2, ExternalLink, Grid, Home, Icon, Info, List,
+    Maximize, Minimize, Minus, Plus, Search, Trash2, X, XCircle
 } from 'react-feather';
 
 import { Themes } from '@themes';
@@ -26,7 +27,12 @@ const CONFIG = {
     'search': { dark: Search, light: Search },
     'open-tab': { dark: ExternalLink, light: ExternalLink },
     'trash': { dark: Trash2, light: Trash2 },
-    'edit': { dark: Edit2, light: Edit2 }
+    'edit': { dark: Edit2, light: Edit2 },
+    'info': { dark: Info, light: Info },
+    'error': { dark: XCircle, light: XCircle },
+    'warning': { dark: AlertTriangle, light: AlertTriangle },
+    'success': { dark: CheckCircle, light: CheckCircle },
+    'arrow-down': { dark: ChevronDown, light: ChevronDown }
 } satisfies ConfigType<string>
 
 export type AvailableIcons = keyof typeof CONFIG;

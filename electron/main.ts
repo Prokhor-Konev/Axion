@@ -23,8 +23,8 @@ const createWindow = (): void => {
     const window = new BrowserWindow({
         width: 1600,
         height: 900,
-        minWidth: 960,
-        minHeight: 540,
+        minWidth: 1400,
+        minHeight: 788,
 
         title: 'Axion',
         frame: false,

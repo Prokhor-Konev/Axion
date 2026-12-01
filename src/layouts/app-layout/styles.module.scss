@@ -76,15 +76,6 @@
                 }
             }
         }
-
-        .window-menu-divider {
-            flex: 0 0 2px;
-            width: 100%;
-            height: 2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
     }
 
     .app-viewport {
@@ -97,4 +88,12 @@
         width: 100%;
         height: 32px;
     }
+}
+
+.window-menu-divider {
+    margin: auto;
+}
+
+.theme-button {
+    -webkit-app-region: no-drag;
 }

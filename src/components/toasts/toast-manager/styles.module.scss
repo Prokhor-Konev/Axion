@@ -1,0 +1,12 @@
+.container {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: min(320px, 100vw - 32px);
+    pointer-events: none;
+    height: fit-content;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 16px;
+    overflow: hidden;
+}

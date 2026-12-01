@@ -1,12 +1,17 @@
 import type React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { RoughSVG } from 'react-rough-fiber';
 import { Outlet } from 'react-router-dom';
 import { useShallow } from 'zustand/shallow';
 
 import brushesBackground from '@assets/backgrounds/brushes-background.svg';
+import { Button } from '@components/button';
+import { ModalManager } from '@components/modal-manager';
+import { RoughSurface } from '@components/rough-surface';
+import { ToastManager } from '@components/toasts/toast-manager';
 import { Icon } from '@icons/index';
+import { useSettingsStore } from '@src/store/settings.store';
 import { useAppTabsStore } from '@src/store/tabs.store';
+import { useTheme } from '@themes';
 
 import { AppTabs } from './components/app-tabs';
 import { CaptionButtons } from './components/caption-buttons';
@@ -15,27 +20,30 @@ import s from './styles.module.scss';
 
 
 export const AppLayout: React.FC = () => {
-    const appRef = useRef<HTMLDivElement>(null);
+    const { initialize, initialized } = useAppTabsStore(useShallow(state => ({ ...state })));
+    const { initialized: configInitialized, getConfig } = useSettingsStore(useShallow(state => ({ ...state })));
+    const { setType, type } = useTheme();
 
     const [windowSize, setWindowSize] = useState({ width: window.innerWidth, height: window.innerHeight });
 
-    const { initialize, initialized } = useAppTabsStore(useShallow(state => ({ ...state })));
+    const appRef = useRef<HTMLDivElement>(null);
 
-
-    useEffect(() => void initialize(), [])
+    useEffect(() => {
+        void initialize();
+        void getConfig();
+    }, []);
 
     useLayoutEffect(() => {
         if (!appRef.current) return;
-        const observer = new ResizeObserver(() => {
-            if (!appRef.current) return;
-            const { width, height } = appRef.current.getBoundingClientRect();
+        const observer = new ResizeObserver(([entry]) => {
+            const [{ inlineSize: width, blockSize: height }] = entry.borderBoxSize;
             setWindowSize({ width, height });
         })
         observer.observe(appRef.current);
         return () => observer.disconnect();
-    }, [appRef])
+    }, [appRef, initialized, configInitialized])
 
-    if (!initialized) return;
+    if (!initialized || !configInitialized) return;
 
     return (
         <main
@@ -56,28 +64,22 @@ export const AppLayout: React.FC = () => {
                             <AppTabs />
                         </div>
                     </div>
+                    <Button
+                        className={s['theme-button']}
+                        onClick={() => setType(type === 'dark' ? 'light' : 'dark')}
+                        color='warning'
+                    >
+                        Переключить тему
+                    </Button>
                     <CaptionButtons />
                 </div>
-                <RoughSVG
+                <RoughSurface
+                    renderPath={'line'}
+                    baseSize={{ width: windowSize.width - 24, height: 2 }}
                     className={s['window-menu-divider']}
-                    options={{
-                        roughness: 2,
-                        bow: 1,
-                        seed: Math.random(),
-                        fillWeight: 0,
-                        strokeWidth: 2
-                    }}
                 >
-                    <svg
-                        viewBox={`0 0 ${windowSize.width - 24} 2`}
-                        overflow='visible'
-                        width={windowSize.width - 24}
-                        height={2}
-                        stroke='var(--gray)'
-                    >
-                        <path strokeWidth={2} d={`M 0 1 L ${windowSize.width - 24} 1`} />
-                    </svg>
-                </RoughSVG>
+                    <div style={{ width: 'calc(100vw - 24px)' }} />
+                </RoughSurface>
             </section>
             <section className={s['app-viewport']}>
                 <Outlet />
@@ -85,6 +87,8 @@ export const AppLayout: React.FC = () => {
             <section className={s['status-bar']}>
                 <StatusBar />
             </section>
+            <ModalManager />
+            <ToastManager />
         </main>
     )
 }

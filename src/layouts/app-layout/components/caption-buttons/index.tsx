@@ -61,7 +61,7 @@ export const CaptionButtons: React.FC = () => {
                 <Icon
                     type="caption-close"
                     randomSeed={hoveredCaption.includes('close')}
-                    color={hoveredCaption.includes('close') ? 'var(--accent)' : 'var(--stroke)'}
+                    color={hoveredCaption.includes('close') ? 'var(--danger)' : 'var(--stroke)'}
                 />
             </div>
         </div>

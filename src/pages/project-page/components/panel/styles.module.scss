@@ -1,0 +1,33 @@
+.surface {
+    flex: 1 1 auto;
+    min-height: 44px;
+    width: 320px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+
+    .header {
+        flex: 0 0 auto;
+        min-height: 0;
+        width: 320px;
+        height: 44px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        
+        .title {
+            font-size: var(--header);
+        }
+    }
+
+    .content {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        text-align: left;
+        overflow: auto;
+    }
+}

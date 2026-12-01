@@ -1,0 +1,62 @@
+import { groupBy } from 'lodash';
+import React, { useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+import { useShallow } from 'zustand/shallow';
+
+import { PanelPositon, PanelSetting } from '@api/settings-api/types';
+import { useProjectsStore } from '@src/store/projects.store';
+import { useSettingsStore } from '@src/store/settings.store';
+import { useAppTabsStore } from '@src/store/tabs.store';
+
+import { Editor } from './components/editor';
+import { Panel } from './components/panel';
+import s from './styles.module.scss';
+
+
+export const ProjectPage: React.FC = () => {
+    const { id } = useParams();
+
+    const { get: getProject, currentProject: data } = useProjectsStore(useShallow(s => ({ ...s })));
+    const { closeTab, currentTabId } = useAppTabsStore(useShallow(s => ({ ...s })));
+    const { config, initialized } = useSettingsStore(useShallow(s => ({ ...s })))
+
+    const [leftPanels, rightPanels] = useMemo<[PanelSetting[], PanelSetting[]]>(() => {
+        if (!initialized) return [[], []] as [PanelSetting[], PanelSetting[]];
+        const groups = groupBy(config.panels, { position: PanelPositon.LEFT });
+        return [
+            groups.true.sort((a, b) => a.order - b.order),
+            groups.false.sort((a, b) => a.order - b.order)
+        ];
+    }, [config, initialized])
+
+    useEffect(() => {
+        if (!id) return currentTabId ? closeTab(currentTabId) : undefined;
+        getProject(id);
+    }, [id])
+
+    return (
+        <div className={s.container}>
+            <div className={`${s['panels-container']} ${s.left}`}>
+                {leftPanels.map((panel, i) => (
+                    <Panel
+                        key={i}
+                        data={panel}
+                        sideCount={leftPanels.length}
+                    />
+                ))}
+            </div>
+            <div className={s.workspace}>
+                <Editor />
+            </div>
+            <div className={`${s['panels-container']} ${s.right}`}>
+                {rightPanels.map((panel, i) => (
+                    <Panel
+                        key={i}
+                        data={panel}
+                        sideCount={rightPanels.length}
+                    />
+                ))}
+            </div>
+        </div>
+    )
+}

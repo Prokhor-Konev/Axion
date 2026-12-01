@@ -6,6 +6,7 @@ export const THEMES: Themes = {
     dark: {
         colors: {
             "bg": '#1F2A37',
+            "bg-2": '#253241',
             "accent": '#4A8DFF',
             "accent-1": '#BFD7FF',
             "stroke": '#E8EEF7',
@@ -14,7 +15,8 @@ export const THEMES: Themes = {
             "gray-1": '#7A8CA3',
             "gray-2": '#D6E3F8',
             "warning": '#F1955C',
-            "danger": '#FF4A4D'
+            "danger": '#FF4A4D',
+            "success": '#6EC448'
         },
         assets: {
             "home-background": darkAndLightHomeBackground
@@ -23,6 +25,7 @@ export const THEMES: Themes = {
     light: {
         colors: {
             "bg": "#E8EEF7",
+            "bg-2": '#D0D5DD',
             "accent": "#4A8DFF",
             "accent-1": "#BFD7FF",
             "stroke": "#1F2A37",
@@ -31,7 +34,8 @@ export const THEMES: Themes = {
             "gray-1": "#617183",
             "gray-2": "#485563",
             "warning": "#F1955C",
-            "danger": "#FF4A4D"
+            "danger": "#FF4A4D",
+            "success": '#6EC448'
         },
         assets: {
             "home-background": darkAndLightHomeBackground

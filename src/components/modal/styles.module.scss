@@ -1,0 +1,79 @@
+.backdrop {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(#000, 0.3);
+    pointer-events: all;
+}
+
+$width: min(640px, 100vw - 32px);
+
+.surface {
+    position: fixed;
+    left: calc(50% - $width / 2);
+    top: 50%;
+    transform: translateY(-50%) !important;
+    pointer-events: all;
+}
+
+.container {
+    width: $width;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .header {
+        flex: 0 0 auto;
+        min-height: 0;
+        width: 100%;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px;
+        user-select: none;
+
+        .header-info {
+            width: fit-content;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .close-button {
+            outline: 0;
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    .content {
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow: auto;
+        width: 100%;
+        text-align: left;
+
+        &.description {
+            font-size: var(--fs-base);
+            color: var(--stroke);
+            padding: 0 16px;
+        }
+    }
+
+    .actions {
+        flex: 0 0 auto;
+        min-height: 0;
+        width: 100%;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 16px;
+        gap: 16px;
+    }
+}

@@ -2,11 +2,10 @@ package ru.axion.services;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import ru.axion.models.Project;
+import ru.axion.models.project.Project;
 import ru.axion.utils.JSONUtils;
 
 import javax.annotation.Nonnull;
-import javax.lang.model.type.NullType;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

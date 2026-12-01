@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { CSSProperties } from 'react';
 
 import { RoughSurface } from '@components/rough-surface';
 import { Text } from '@components/text';
@@ -6,9 +6,14 @@ import { Text } from '@components/text';
 
 type Props = {
     type?: 'primary' | 'secondary';
-    color?: 'accent' | 'danger' | 'warning';
+    color?: 'accent' | 'danger' | 'warning' | 'stroke';
     children?: React.ReactNode;
     onClick?: () => void;
+    style?: CSSProperties;
+    className?: string;
+    contentClassName?: string;
+    width?: number;
+    height?: 32 | 40 | 48;
 }
 
 
@@ -16,10 +21,13 @@ export const Button: React.FC<Props> = ({
     children,
     color = 'accent',
     type = 'primary',
-    onClick
+    onClick,
+    style,
+    className,
+    contentClassName,
+    width,
+    height = 32
 }) => {
-
-
     return (
         <RoughSurface
             renderPath='rect'
@@ -28,8 +36,8 @@ export const Button: React.FC<Props> = ({
             rough={{
                 fillWeight: type === 'primary' ? 1 : 0
             }}
-            style={{ whiteSpace: 'nowrap' }}
-            baseSize={{ width: 0, height: 32 }}
+            style={{ whiteSpace: 'nowrap', ...style ?? {} }}
+            baseSize={{ width: width || 0, height }}
             states={{
                 normal: {
                     color: type !== 'secondary' ? 'stroke' : color,
@@ -47,6 +55,8 @@ export const Button: React.FC<Props> = ({
                     stroke: color,
                 }
             }}
+            className={className}
+            contentClassName={contentClassName}
             needFocus
         >
             <Text borderColor={type === 'primary' ? 'bg' : 'transparent'}>{children}</Text>

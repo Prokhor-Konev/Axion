@@ -21,7 +21,7 @@ type WrappedMethods<M> = {
 type StoreSetter<T> = StoreApi<T>['setState'];
 type StoreGetter<T> = StoreApi<T>['getState'];
 
-type DispatchApiErrorsType = (errors: ApiError | ApiError[]) => void;
+export type DispatchApiErrorsType = (errors: ApiError | ApiError[]) => void;
 
 type MethodsConstraint = {
     [K in string]: AnyMethod;
@@ -36,26 +36,16 @@ export const createStoreHook = <S extends object>() => <M extends MethodsConstra
         store: {
             set: StoreSetter<S>,
             get: StoreGetter<S>
-        },
-        dispatch: {
-            errors: DispatchApiErrorsType,
-            warnings: DispatchApiErrorsType
         }
     ) => M
 ): UseBoundStore<StoreApi<StoreShape<S, WrappedMethods<M>>>> => {
     return create<StoreShape<S, WrappedMethods<M>>>()((set, get) => {
-        const errors: DispatchApiErrorsType = (errors) => (Array.isArray(errors) ? errors : [errors])
-            .forEach(e => console.error(`[ERROR]: ${e}`))
-
-        const warnings: DispatchApiErrorsType = (errors) => (Array.isArray(errors) ? errors : [errors])
-            .forEach(e => console.warn(`[WARNING]: ${e}`))
-
         const setLoading = (methodName: keyof M, value: boolean) => {
             set(state => ({ ...state, loading: { ...state.loading, [methodName]: value } }));
         }
 
         const state = states(set, get);
-        const rawMethods = methods({ set, get }, { errors, warnings });
+        const rawMethods = methods({ set, get });
 
         const loading = Object.fromEntries(
             Object.keys(rawMethods).map(key => [key, false])

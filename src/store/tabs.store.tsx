@@ -1,7 +1,3 @@
-
-
-
-
 import { v4 } from 'uuid';
 
 import { Icon } from '@icons/index';

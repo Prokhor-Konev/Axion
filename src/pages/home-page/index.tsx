@@ -16,6 +16,7 @@ import s from './styles.module.scss';
 type SortType = 'asc' | 'desc';
 
 const handleSearch = (searchIn: string, query: string): boolean => {
+    if (!searchIn) return false;
     return searchIn.trim().toLowerCase().includes(query.trim().toLowerCase());
 }
 

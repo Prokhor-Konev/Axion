@@ -3,7 +3,7 @@ package ru.axion.module;
 import ru.axion.protocol.AxionHandler;
 import ru.axion.protocol.Request;
 import ru.axion.protocol.Response;
-import ru.axion.models.Project;
+import ru.axion.models.project.Project;
 import ru.axion.services.FileService;
 import ru.axion.services.ServiceRes;
 

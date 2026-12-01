@@ -1,4 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useShallow } from 'zustand/shallow';
+
+import { useSettingsStore } from '@src/store/settings.store';
 
 import { THEMES } from './config';
 
@@ -6,6 +9,7 @@ import { THEMES } from './config';
 interface Theme {
     colors: {
         'bg': string;
+        'bg-2': string;
         'accent': string;
         'accent-1': string;
         'stroke': string;
@@ -15,6 +19,7 @@ interface Theme {
         'gray-2': string;
         'warning': string;
         'danger': string;
+        'success': string;
     },
     assets: {
         'home-background': string;
@@ -40,7 +45,10 @@ export interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export const ThemeProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
+    const { config, initialized } = useSettingsStore(useShallow(state => ({ ...state })));
+
     const [type, setType] = useState<ThemeName>('light');
+
     const variables = useMemo(() => (
         Object.fromEntries(
             Object.entries(THEMES[type].colors).map(([key, value]) => [
@@ -49,6 +57,7 @@ export const ThemeProvider: React.FC<React.PropsWithChildren> = ({ children }) =
             ]),
         ) as React.CSSProperties
     ), [type]);
+
     const value = useMemo<ThemeContextValue>(() => ({
         type,
         theme: THEMES[type],
@@ -64,6 +73,11 @@ export const ThemeProvider: React.FC<React.PropsWithChildren> = ({ children }) =
         return () => media.removeEventListener('change', applySystemScheme);
     }, [])
 
+    useEffect(() => {
+        if (!initialized) return;
+        setType(config.theme);
+    }, [config?.theme, initialized])
+
     return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
@@ -73,4 +87,15 @@ export const useTheme = (): ThemeContextValue => {
     if (!context) throw new Error("useTheme может использоваться только внутри ThemeProvider");
 
     return context;
+}
+
+export const hexToRGB = (hex: string) => {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result
+        ? {
+            r: parseInt(result[1], 16),
+            g: parseInt(result[2], 16),
+            b: parseInt(result[3], 16)
+        }
+        : null;
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { RoughSVG } from 'react-rough-fiber';
 import { v4 } from 'uuid';
 
@@ -35,7 +35,7 @@ const INPUT_HEIGHT = 48;
 export const Input: React.FC<Props> = (props: Props) => {
     const { type, invalid = false, label, placeholder, value, onChange, innerText, labelWidth, width, innerButton } = props;
 
-    const ref = useRef<HTMLInputElement>(null);
+    const wrapperRef = useRef<HTMLDivElement>(null);
     const innerTextRef = useRef<HTMLDivElement>(null);
 
     const [bgWidth, setBgWidth] = useState<number | null>(null);
@@ -45,17 +45,13 @@ export const Input: React.FC<Props> = (props: Props) => {
 
     const uuid = useMemo(() => v4(), []);
 
-    useEffect(() => {
-        if (!ref.current) return;
-        const applyWidth = (el: HTMLInputElement | null) => {
-            if (!el) return null;
-            setBgWidth(el.getBoundingClientRect().width);
-        }
-        applyWidth(ref.current);
-        const resizeObserver = new ResizeObserver(() => applyWidth(ref.current));
-        resizeObserver.observe(ref.current);
-        return () => resizeObserver.disconnect();
-    }, [ref, innerPadding])
+    useLayoutEffect(() => {
+        if (!wrapperRef.current) return;
+        const updateWidth = (width: number) => setBgWidth(width);
+        const observer = new ResizeObserver(([entry]) => updateWidth(entry.borderBoxSize[0].inlineSize));
+        observer.observe(wrapperRef.current);
+        return () => observer.disconnect();
+    }, [wrapperRef]);
 
     useEffect(() => {
         if (!innerText && !innerButton) return setInnerPadding(null);
@@ -94,12 +90,14 @@ export const Input: React.FC<Props> = (props: Props) => {
                 : null
             }
             <div
+                ref={wrapperRef}
                 className={s['input-wrapper']}
                 onMouseEnter={() => !focused && setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
             >
                 {bgWidth !== null
                     ? <RoughSVG
+                        key={bgWidth}
                         className={s.background}
                         options={{
                             roughness: 2,
@@ -121,7 +119,7 @@ export const Input: React.FC<Props> = (props: Props) => {
                         >
                             <path
                                 strokeWidth={2}
-                                d={`M 0 ${BORDER_RADIUS} Q 0 0 ${BORDER_RADIUS} 0 L ${bgWidth - BORDER_RADIUS} 0 Q ${bgWidth} 0 ${bgWidth} ${BORDER_RADIUS} L ${bgWidth} ${INPUT_HEIGHT - BORDER_RADIUS} Q ${bgWidth} ${INPUT_HEIGHT} ${bgWidth - BORDER_RADIUS} ${INPUT_HEIGHT} L ${BORDER_RADIUS} ${INPUT_HEIGHT} Q 0 ${INPUT_HEIGHT} 0 ${INPUT_HEIGHT - BORDER_RADIUS} L 0 ${BORDER_RADIUS} 'Z'`}
+                                d={`M 0 ${BORDER_RADIUS} Q 0 0 ${BORDER_RADIUS} 0 L ${bgWidth - BORDER_RADIUS} 0 Q ${bgWidth} 0 ${bgWidth} ${BORDER_RADIUS} L ${bgWidth} ${INPUT_HEIGHT - BORDER_RADIUS} Q ${bgWidth} ${INPUT_HEIGHT} ${bgWidth - BORDER_RADIUS} ${INPUT_HEIGHT} L ${BORDER_RADIUS} ${INPUT_HEIGHT} Q 0 ${INPUT_HEIGHT} 0 ${INPUT_HEIGHT - BORDER_RADIUS} L 0 ${BORDER_RADIUS} Z`}
                             />
                         </svg>
                     </RoughSVG>
@@ -129,7 +127,6 @@ export const Input: React.FC<Props> = (props: Props) => {
                 }
                 <input
                     id={uuid}
-                    ref={ref}
                     className={`${s.input} ${invalid ? s.invalid : ''}`}
                     type={type}
                     placeholder={placeholder}

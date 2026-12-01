@@ -1,4 +1,4 @@
-package ru.axion.models;
+package ru.axion.models.project;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -10,7 +10,7 @@ public record Project(
         Object settings,
         Instant createdAt,
         Instant updatedAt,
-        Object model,
+        StructureModel model,
         Object results
 ) {
     public static Project create(String name) {
@@ -24,7 +24,7 @@ public record Project(
                 null,
                 Instant.now(),
                 Instant.now(),
-                null,
+                StructureModel.createEmpty(),
                 null
         );
     }
