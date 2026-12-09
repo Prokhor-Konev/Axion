@@ -42,12 +42,18 @@ $width: min(640px, 100vw - 32px);
             display: flex;
             align-items: center;
             gap: 16px;
+
+            .title {
+                font-size: var(--header);
+                line-height: 1;
+            }
         }
 
         .close-button {
             outline: 0;
             width: 24px;
             height: 24px;
+            cursor: pointer;
         }
     }
 
@@ -55,14 +61,15 @@ $width: min(640px, 100vw - 32px);
         flex: 0 1 auto;
         min-height: 0;
         overflow: auto;
-        width: 100%;
+        width: calc(100% - 12px);
         text-align: left;
+        margin-right: 12px;
+        font-size: var(--fs-base);
+        color: var(--stroke);
+        padding: 0 8px 0 16px;
+        white-space: normal;
+        height: fit-content;
 
-        &.description {
-            font-size: var(--fs-base);
-            color: var(--stroke);
-            padding: 0 16px;
-        }
     }
 
     .actions {

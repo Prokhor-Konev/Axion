@@ -55,7 +55,7 @@ export const Panel: React.FC<Props> = ({ data, sideCount }) => {
                     </div>
                 </div>
             </RoughSurface>
-            <div className={s.content}>
+            <div className={s.content} tabIndex={-1}>
                 {data.type === PanelType.TOOLS
                     ? <PanelTools />
                     : null

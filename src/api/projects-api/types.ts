@@ -24,21 +24,29 @@ export interface StructureNode {
     x: number;
     number: number;
 }
+
 export interface StructureBar {
     id: string;
     startNodeId: string;
     endNodeId: string;
     number: number;
+    length: number;
+    area: number;
+    elastic: number;
+    stress: number;
 }
+
 export interface StructureSupport {
     id: string;
     nodeId: string;
 }
+
 export interface StructureForce {
     id: string;
     nodeId: string;
     value: number;
 }
+
 export interface StructureDistributedLoad {
     id: string;
     barId: string;

@@ -6,7 +6,7 @@ import { useSettingsStore } from '@src/store/settings.store';
 import { THEMES } from './config';
 
 
-interface Theme {
+export interface Theme {
     colors: {
         'bg': string;
         'bg-2': string;
@@ -20,6 +20,7 @@ interface Theme {
         'warning': string;
         'danger': string;
         'success': string;
+        'distributed': string;
     },
     assets: {
         'home-background': string;

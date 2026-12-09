@@ -74,7 +74,9 @@ public class SettingsModule implements AxionModule {
     public Response get(Request req) {
         if (!settingsPath.toFile().exists()) {
             ServiceRes<Void> configCreate = FileService.createJSONFile("settings.json", settingsDirectory, BASE_CONFIG);
-            if (configCreate.hasError()) throw new RuntimeException(configCreate.error().message());
+            if (configCreate.hasError()) throw new RuntimeException(
+                    configCreate.error().message(), configCreate.error().cause()
+            );
         }
         ServiceRes<SettingsConfig> config = FileService.getJSONContent(settingsPath, SettingsConfig.class);
         if (config.hasError()) {
@@ -93,13 +95,13 @@ public class SettingsModule implements AxionModule {
     @AxionHandler(moduleName = "settings", methodName = "updatePanel")
     public Response updatePanel(Request req) {
         ServiceRes<SettingsConfig> config = FileService.getJSONContent(settingsPath, SettingsConfig.class);
-        if (config.hasError()) throw new RuntimeException(config.error().message());
+        if (config.hasError()) throw new RuntimeException(config.error().message(), config.error().cause());
         SettingsConfig updatedConfig = ObjectService
                 .operatate(config.data())
                 .updateListField("panels", "type", List.of("visible", "collapsed", "order"), req.params())
                 .get();
         ServiceRes<Void> create = FileService.createJSONFile("settings.json", settingsDirectory, updatedConfig);
-        if (create.hasError()) throw new RuntimeException(create.error().message());
+        if (create.hasError()) throw new RuntimeException(create.error().message(), create.error().cause());
         return Response.success(req.id(), Map.of("config", updatedConfig));
     }
 }

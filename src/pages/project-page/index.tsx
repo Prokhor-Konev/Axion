@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { useShallow } from 'zustand/shallow';
 
 import { PanelPositon, PanelSetting } from '@api/settings-api/types';
+import { useEditorStore } from '@src/store/editor.store';
 import { useProjectsStore } from '@src/store/projects.store';
 import { useSettingsStore } from '@src/store/settings.store';
 import { useAppTabsStore } from '@src/store/tabs.store';
@@ -16,7 +17,8 @@ import s from './styles.module.scss';
 export const ProjectPage: React.FC = () => {
     const { id } = useParams();
 
-    const { get: getProject, currentProject: data } = useProjectsStore(useShallow(s => ({ ...s })));
+    const { get: getProject, currentProject } = useProjectsStore(useShallow(s => ({ ...s })));
+    const { setModel } = useEditorStore(useShallow(s => ({ ...s })));
     const { closeTab, currentTabId } = useAppTabsStore(useShallow(s => ({ ...s })));
     const { config, initialized } = useSettingsStore(useShallow(s => ({ ...s })))
 
@@ -34,6 +36,11 @@ export const ProjectPage: React.FC = () => {
         getProject(id);
     }, [id])
 
+    useEffect(() => {
+        if (!currentProject || currentProject?.id !== id) return;
+        setModel(currentProject.model);
+    }, [id, currentProject?.id, currentProject?.model, setModel]);
+
     return (
         <div className={s.container}>
             <div className={`${s['panels-container']} ${s.left}`}>
@@ -45,9 +52,7 @@ export const ProjectPage: React.FC = () => {
                     />
                 ))}
             </div>
-            <div className={s.workspace}>
-                <Editor />
-            </div>
+            <div className={s.workspace}><Editor /></div>
             <div className={`${s['panels-container']} ${s.right}`}>
                 {rightPanels.map((panel, i) => (
                     <Panel

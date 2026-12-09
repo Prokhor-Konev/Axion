@@ -1,10 +1,12 @@
 package ru.axion.module;
 
+import ru.axion.models.project.StructureModel;
 import ru.axion.protocol.AxionHandler;
 import ru.axion.protocol.Request;
 import ru.axion.protocol.Response;
 import ru.axion.models.project.Project;
 import ru.axion.services.FileService;
+import ru.axion.services.ObjectService;
 import ru.axion.services.ServiceRes;
 
 import java.io.IOException;
@@ -97,4 +99,23 @@ public class ProjectsModule implements AxionModule {
         if (updateRes.hasError()) throw new RuntimeException(updateRes.error().message(), updateRes.error().cause());
         return Response.success(req.id(), Map.of("project", updateRes.data()));
     }
+
+    @AxionHandler(moduleName = "projects", methodName = "updateModel")
+    public Response updateModel(Request req) {
+        Path projectPath = getProjectPath(req);
+        ServiceRes<Project> prj = FileService.getProject(projectPath);
+        if (prj.hasError()) throw new RuntimeException(prj.error().message(), prj.error().cause());
+        StructureModel updatedModel = ObjectService
+                .operatate(prj.data().model())
+                .updateFields(
+                        List.of("bars", "nodes", "supports", "forces", "distributedLoads"),
+                        req.params()
+                ).get();
+        Project updatedProject = ObjectService
+                .operatate(prj.data())
+                .updateFields(List.of("model"), Map.of("model", updatedModel))
+                .get();
+        return Response.success(req.id(), Map.of("project", updatedProject));
+    }
+
 }

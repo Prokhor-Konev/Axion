@@ -17,7 +17,7 @@
         align-items: center;
         justify-content: space-between;
         text-align: left;
-        
+
         .title {
             font-size: var(--header);
         }
@@ -26,8 +26,10 @@
     .content {
         flex: 1 1 auto;
         min-height: 0;
-        width: 100%;
+        width: calc(100% - 8px);
         text-align: left;
         overflow: auto;
+        margin: 8px 8px 8px 0;
+        outline: 0;
     }
 }

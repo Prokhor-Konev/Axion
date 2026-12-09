@@ -3,6 +3,8 @@ import React, { CSSProperties } from 'react';
 import { RoughSurface } from '@components/rough-surface';
 import { Text } from '@components/text';
 
+import s from './styles.module.scss';
+
 
 type Props = {
     type?: 'primary' | 'secondary';
@@ -55,7 +57,7 @@ export const Button: React.FC<Props> = ({
                     stroke: color,
                 }
             }}
-            className={className}
+            className={`${s.button} ${className}`}
             contentClassName={contentClassName}
             needFocus
         >

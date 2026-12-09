@@ -68,6 +68,8 @@ interface Props {
     needFocus?: boolean;
     /** Требуется ли поддержка наведения на элементе */
     needHover?: boolean;
+    /** Нажатие работает сквозь surface (отключает stopPropogation). По умолчанию `false` */
+    clickThrough?: boolean;
 }
 
 interface RoughOptions {
@@ -125,7 +127,8 @@ export const RoughSurface: React.FC<Props> = ({
     states,
     style,
     needFocus = false,
-    needHover = true
+    needHover = true,
+    clickThrough = false
 }) => {
     const { theme } = useTheme();
 
@@ -219,7 +222,7 @@ export const RoughSurface: React.FC<Props> = ({
     };
 
     const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
-        e.stopPropagation();
+        if (!clickThrough) e.stopPropagation();
         finishInteraction();
         on?.click?.();
     };

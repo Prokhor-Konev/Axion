@@ -8,7 +8,7 @@ import { createStoreHook } from './create-store-hook';
 
 export const useModalsStore = createStoreHook<{
     modals: ModalTask[];
-    openModal: (props: Omit<ModalProps, 'type'> & { type?: ModalProps['type'] }) => string;
+    openModal: (props: ModalProps) => string;
     closeModal: (id: string) => void;
 }>()((set) => ({
     modals: [],
@@ -22,9 +22,16 @@ export const useModalsStore = createStoreHook<{
                     cancel: {
                         ...props.cancel,
                         onClick: () => {
-                            console.log(123);
                             props.cancel.onClick?.();
                             state.closeModal(id);
+                        }
+                    },
+                    submit: {
+                        ...props.submit,
+                        autoClose: props.submit.autoClose ?? true,
+                        onClick: () => {
+                            props.submit.onClick?.();
+                            if (props.submit.autoClose !== false) state.closeModal(id);
                         }
                     }
                 }
@@ -32,7 +39,5 @@ export const useModalsStore = createStoreHook<{
         }));
         return id;
     },
-    closeModal: id => {
-        set(state => ({ modals: state.modals.filter(m => m.id !== id) }))
-    }
+    closeModal: id => set(state => ({ modals: state.modals.filter(m => m.id !== id) }))
 }), () => ({}))

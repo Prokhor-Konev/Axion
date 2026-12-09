@@ -3,7 +3,7 @@ import { SVGIconProps } from './types';
 
 export const SortAscending = ({
     size = 24,
-    color = 'currentColor',
+    color = 'var(--stroke)',
     ...props
 }: SVGIconProps) => (
     <svg

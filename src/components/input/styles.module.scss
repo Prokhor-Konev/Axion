@@ -13,10 +13,13 @@
         user-select: none;
         white-space: nowrap;
         text-align: start;
+        flex: 0 0 auto;
+        min-width: 0;
     }
 
     .input-wrapper {
-        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
         height: 48px;
         position: relative;
         z-index: 0;
@@ -44,13 +47,17 @@
             border-radius: 8px;
             color: var(--stroke);
             font-size: var(--base);
-        }
 
-        .input {
             &::placeholder {
                 color: var(--gray);
                 opacity: 1;
                 user-select: none;
+            }
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
             }
         }
 

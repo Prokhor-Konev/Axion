@@ -14,6 +14,10 @@ type CommonProps = {
     invalid?: boolean;
     innerText?: string;
     innerButton?: React.ReactNode;
+    inputClassName?: string;
+    inputStyles?: React.CSSProperties;
+    onBlur?: () => void;
+    onFocus?: () => void;
 }
 
 type OnValue<T = string> = {
@@ -23,7 +27,11 @@ type OnValue<T = string> = {
 
 type TextProps = { type: 'text'; } & OnValue;
 
-type NumberProps = { type: 'number' } & OnValue<number>;
+type NumberProps = { type: 'number' } & OnValue<number> & {
+    min?: number;
+    step?: number;
+    max?: number;
+};
 
 type DateProps = { type: 'date' } & OnValue<Date>;
 
@@ -33,7 +41,22 @@ const BORDER_RADIUS = 12;
 const INPUT_HEIGHT = 48;
 
 export const Input: React.FC<Props> = (props: Props) => {
-    const { type, invalid = false, label, placeholder, value, onChange, innerText, labelWidth, width, innerButton } = props;
+    const {
+        type,
+        invalid = false,
+        label,
+        placeholder,
+        value,
+        onChange,
+        innerText,
+        labelWidth,
+        width,
+        innerButton,
+        inputClassName,
+        inputStyles,
+        onBlur,
+        onFocus
+    } = props;
 
     const wrapperRef = useRef<HTMLDivElement>(null);
     const innerTextRef = useRef<HTMLDivElement>(null);
@@ -85,7 +108,7 @@ export const Input: React.FC<Props> = (props: Props) => {
                     style={{ width: labelWidth }}
                     htmlFor={uuid}
                 >
-                    {label}
+                    {label}:
                 </label>
                 : null
             }
@@ -113,7 +136,7 @@ export const Input: React.FC<Props> = (props: Props) => {
                             xmlns="http://www.w3.org/2000/svg"
                             width={bgWidth}
                             height={INPUT_HEIGHT}
-                            color={`var(--${focused ? 'accent' : hovered ? 'accent-1' : invalid ? 'danger' : 'stroke'})`}
+                            color={`var(--${focused ? 'accent' : hovered ? 'gray-1' : invalid ? 'danger' : 'stroke'})`}
                             stroke={'currentColor'}
                             fill={'var(--bg)'}
                         >
@@ -127,14 +150,17 @@ export const Input: React.FC<Props> = (props: Props) => {
                 }
                 <input
                     id={uuid}
-                    className={`${s.input} ${invalid ? s.invalid : ''}`}
+                    className={`${s.input} ${invalid ? s.invalid : ''} ${inputClassName}`}
                     type={type}
                     placeholder={placeholder}
                     value={type === 'date' ? new Date(value).toDateString() : value}
                     onChange={handleChange}
-                    onFocus={() => { setFocused(true); setHovered(false) }}
-                    onBlur={() => setFocused(false)}
-                    style={{ paddingRight: (innerPadding ?? 0) + 16 }}
+                    onFocus={() => { setFocused(true); setHovered(false); onFocus?.(); }}
+                    onBlur={() => { setFocused(false); onBlur?.(); }}
+                    style={{ paddingRight: (innerPadding ?? 0) + 16, ...inputStyles ?? {} }}
+                    min={type === 'number' ? props.min : undefined}
+                    step={type === 'number' ? props.step : undefined}
+                    max={type === 'number' ? props.max : undefined}
                 />
                 {innerText
                     ? <div

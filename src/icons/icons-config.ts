@@ -1,12 +1,18 @@
 import React from 'react';
 import {
     AlertTriangle, CheckCircle, ChevronDown, Edit2, ExternalLink, Grid, Home, Icon, Info, List,
-    Maximize, Minimize, Minus, Plus, Search, Trash2, X, XCircle
+    Maximize, Minimize, Minus, MousePointer, Plus, Scissors, Search, Trash2, X, XCircle, ZoomIn,
+    ZoomOut
 } from 'react-feather';
 
 import { Themes } from '@themes';
 
+import { BarIcon } from './icons-svgs/BarIcon';
+import { DistributedLoadIcon } from './icons-svgs/DistributedLoad';
+import { ForceIcon } from './icons-svgs/ForceIcon';
 import { SortAscending } from './icons-svgs/SortAscending';
+import { SupportIcon } from './icons-svgs/SupportIcon';
+import { ZoomCancelIcon } from './icons-svgs/ZoomCancel';
 
 
 type CommonConfigItem = Record<keyof Themes, Icon | string | React.FC> & { type?: 'ant' | 'feather' | 'path' };
@@ -32,7 +38,16 @@ const CONFIG = {
     'error': { dark: XCircle, light: XCircle },
     'warning': { dark: AlertTriangle, light: AlertTriangle },
     'success': { dark: CheckCircle, light: CheckCircle },
-    'arrow-down': { dark: ChevronDown, light: ChevronDown }
+    'arrow-down': { dark: ChevronDown, light: ChevronDown },
+    'cursor': { dark: MousePointer, light: MousePointer },
+    'bar': { dark: BarIcon, light: BarIcon },
+    'support': { dark: SupportIcon, light: SupportIcon },
+    'force': { dark: ForceIcon, light: ForceIcon },
+    'distributed-load': { dark: DistributedLoadIcon, light: DistributedLoadIcon },
+    'divide': { dark: Scissors, light: Scissors },
+    'zoom-in': { dark: ZoomIn, light: ZoomIn },
+    'zoom-out': { dark: ZoomOut, light: ZoomOut },
+    'reset-zoom': { dark: ZoomCancelIcon, light: ZoomCancelIcon }
 } satisfies ConfigType<string>
 
 export type AvailableIcons = keyof typeof CONFIG;

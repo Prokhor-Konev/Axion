@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import { AnimatePresence } from 'motion/react';
+import React from 'react';
 
 import { Modal, ModalProps } from '@components/modal';
 import { useModalsStore } from '@src/store/modals.store';
@@ -14,18 +15,18 @@ export type ModalTask = {
 export const ModalManager: React.FC = () => {
     const modals = useModalsStore(state => state.modals);
 
-    useEffect(() => console.log(modals), [modals])
-
     return (
         <div className={s.container}>
-            {modals.map((task, i) => (
-                <Modal
-                    key={task.id}
-                    zIndex={100 + i}
-                    open={true}
-                    {...task.props}
-                />
-            ))}
+            <AnimatePresence>
+                {modals.map((task, i) => (
+                    <Modal
+                        key={task.id}
+                        zIndex={100 + i}
+                        open={true}
+                        {...task.props}
+                    />
+                ))}
+            </AnimatePresence>
         </div>
     )
 }

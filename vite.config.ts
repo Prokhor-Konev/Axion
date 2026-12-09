@@ -14,6 +14,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@api": path.join(__dirname, './src/api/'),
+      "@store": path.join(__dirname, './src/store/'),
       "@themes": path.join(__dirname, './src/themes/index.tsx'),
       "@assets": path.join(__dirname, './src/assets/'),
       "@icons": path.join(__dirname, './src/icons/'),
