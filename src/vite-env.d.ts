@@ -4,6 +4,7 @@ interface Window {
     app: {
         getAppVersion: () => Promise<string>,
         isPackaged: () => Promise<boolean>,
+        ready: () => void,
         window: {
             toggleMaximize: () => void,
             minimize: () => void,

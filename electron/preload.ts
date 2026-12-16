@@ -4,6 +4,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 contextBridge.exposeInMainWorld('app', {
     getAppVersion: () => ipcRenderer.invoke('app:version'),
     isPackaged: () => ipcRenderer.invoke('is-packaged'),
+    ready: () => ipcRenderer.send('app:ready'),
     window: {
         toggleMaximize: () => ipcRenderer.invoke('window:toggle-maximize'),
         minimize: () => ipcRenderer.invoke('window:minimize'),

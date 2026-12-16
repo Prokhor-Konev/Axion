@@ -28,4 +28,4 @@ java-src/target/
 # Build output
 .dist
 .dist-electron
-.release/*
+release/*

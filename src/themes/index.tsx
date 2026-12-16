@@ -1,7 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { useShallow } from 'zustand/shallow';
 
-import { useSettingsStore } from '@src/store/settings.store';
 import { DiagrammType } from '@store/editor-results.store';
 
 import { THEMES } from './config';
@@ -50,8 +48,6 @@ export interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export const ThemeProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
-    const { config, initialized } = useSettingsStore(useShallow(state => ({ ...state })));
-
     const [type, setType] = useState<ThemeName>('light');
 
     const variables = useMemo(() => (
@@ -72,16 +68,12 @@ export const ThemeProvider: React.FC<React.PropsWithChildren> = ({ children }) =
 
     useEffect(() => {
         const media = window.matchMedia('(prefers-color-scheme:dark)')
+        console.log(media)
         const applySystemScheme = (e: MediaQueryListEvent | MediaQueryList) => setType(e.matches ? 'dark' : 'light');
         applySystemScheme(media)
         media.addEventListener('change', applySystemScheme);
         return () => media.removeEventListener('change', applySystemScheme);
     }, [])
-
-    useEffect(() => {
-        if (!initialized) return;
-        setType(config.theme);
-    }, [config?.theme, initialized])
 
     return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

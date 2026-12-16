@@ -5,6 +5,8 @@ import {
     Plus, Save, Scissors, Search, Trash2, X, XCircle, ZoomIn, ZoomOut
 } from 'react-feather';
 
+import appLogoDark from '@assets/logos/app-logo-dark.svg';
+import appLogoLight from '@assets/logos/app-logo-light.svg';
 import { Themes } from '@themes';
 
 import { BarIcon } from './icons-svgs/BarIcon';
@@ -29,7 +31,7 @@ const CONFIG = {
     'grid': { dark: Grid, light: Grid },
     'list': { dark: List, light: List },
     'sort-asc': { dark: SortAscending, light: SortAscending },
-    'app-logo': { dark: 'logos/app-logo-dark.svg', light: 'logos/app-logo-light.svg' },
+    'app-logo': { dark: appLogoDark, light: appLogoLight },
     'search': { dark: Search, light: Search },
     'open-tab': { dark: ExternalLink, light: ExternalLink },
     'trash': { dark: Trash2, light: Trash2 },

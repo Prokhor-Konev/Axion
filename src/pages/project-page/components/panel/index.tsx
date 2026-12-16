@@ -6,6 +6,7 @@ import { RoughSurface } from '@components/rough-surface';
 
 import { PanelProject } from './panel-project';
 import { PanelProperties } from './panel-properties';
+import { PanelStructure } from './panel-structure';
 import s from './styles.module.scss';
 
 
@@ -62,7 +63,7 @@ export const Panel: React.FC<Props> = ({ data, sideCount }) => {
                     : null
                 }
                 {data.type === PanelType.STRUCTURE
-                    ? <></>
+                    ? <PanelStructure />
                     : null
                 }
                 {data.type === PanelType.PROPERTIES

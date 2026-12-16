@@ -22,9 +22,9 @@ export const BarElement: React.FC<ElementProps<LayoutBar>> = ({ data, preview = 
 
     const mode = useEditorToolbarStore(useShallow(s => s.mode));
     const model = useModeModel();
-    const maxHeight = useMemo(() => getMaxBarHeight(model), [model.bars]);
+    const maxHeight = getMaxBarHeight(model);
     const { lengthOffset, arrowSize } = EDITOR_CONFIG.dimensions.bar;
-    const lengthY = useMemo(() => data.y + maxHeight / 2 + lengthOffset, [maxHeight]);
+    const lengthY = data.y + maxHeight / 2 + lengthOffset;
     return (
         <g>
             {mode !== EditorMode.RESULTS && !preview
@@ -70,10 +70,10 @@ export const BarLabels: React.FC<ElementProps<LayoutBar>> = ({ data, preview = f
     const model = useModeModel();
     const color = useElementColor(data.id, preview);
     const { numberOffset, numberRadius, lengthOffset, arrowSize, fontSize } = EDITOR_CONFIG.dimensions.bar;
-    const maxHeight = useMemo(() => getMaxBarHeight(model), [model.bars]);
+    const maxHeight = getMaxBarHeight(model);
 
-    const numberY = useMemo(() => data.y - maxHeight / 2 - numberOffset, [maxHeight]);
-    const lengthY = useMemo(() => data.y + maxHeight / 2 + lengthOffset, [maxHeight]);
+    const numberY = data.y - maxHeight / 2 - numberOffset;
+    const lengthY = data.y + maxHeight / 2 + lengthOffset;
 
     return (
         <g>

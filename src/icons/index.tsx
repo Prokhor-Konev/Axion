@@ -28,7 +28,7 @@ export const Icon: React.FC<IconProps> = ({
                 draggable={false}
                 className='app-rough-icon'
                 style={{ width: size, height: size, userSelect: 'none', ...style }}
-                src={import.meta.resolve(`/src/assets/${configIcon}`)}
+                src={configIcon}
                 alt={configIcon}
             />
         }

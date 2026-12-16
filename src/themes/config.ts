@@ -1,5 +1,6 @@
 import type { Themes } from "@themes";
-import darkAndLightHomeBackground from '@assets/backgrounds/brushes-background.svg';
+import lightBackground from '@assets/backgrounds/brushes-background-light.svg';
+import darkBackground from '@assets/backgrounds/brushes-background.svg';
 
 
 export const THEMES: Themes = {
@@ -23,7 +24,7 @@ export const THEMES: Themes = {
             'ux': '#A3712A'
         },
         assets: {
-            "home-background": darkAndLightHomeBackground
+            "home-background": darkBackground
         }
     },
     light: {
@@ -46,7 +47,7 @@ export const THEMES: Themes = {
             'ux': '#785320'
         },
         assets: {
-            "home-background": darkAndLightHomeBackground
+            "home-background": lightBackground
         }
     }
 }

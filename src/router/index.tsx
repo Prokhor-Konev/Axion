@@ -25,8 +25,6 @@ export const AppRouter: React.FC = () => {
 
     useEffect(() => void window.app.isPackaged().then(setIsPackaged), [])
 
-    if (isPackaged === null) return <div>Загрузка...</div>;
-
     return <div style={{
         ...variables,
         width: '100vw',

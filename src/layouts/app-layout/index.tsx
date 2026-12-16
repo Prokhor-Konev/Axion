@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useShallow } from 'zustand/shallow';
 
-import brushesBackground from '@assets/backgrounds/brushes-background.svg';
 import { Button } from '@components/button';
 import { ModalManager } from '@components/modal-manager';
 import { RoughSurface } from '@components/rough-surface';
@@ -22,7 +21,7 @@ import s from './styles.module.scss';
 export const AppLayout: React.FC = () => {
     const { initialize, initialized } = useAppTabsStore(useShallow(state => ({ ...state })));
     const { initialized: configInitialized, getConfig } = useSettingsStore(useShallow(state => ({ ...state })));
-    const { setType, type } = useTheme();
+    const { setType, type, theme } = useTheme();
 
     const [windowSize, setWindowSize] = useState({ width: window.innerWidth, height: window.innerHeight });
 
@@ -32,6 +31,11 @@ export const AppLayout: React.FC = () => {
         void initialize();
         void getConfig();
     }, []);
+
+    useEffect(() => {
+        if (!initialized || !configInitialized) return;
+        window.app.ready();
+    }, [initialized, configInitialized])
 
     useLayoutEffect(() => {
         if (!appRef.current) return;
@@ -47,10 +51,11 @@ export const AppLayout: React.FC = () => {
 
     return (
         <main
+            id='app'
             ref={appRef}
             className={s.app}
             style={{
-                backgroundImage: `url(${brushesBackground})`
+                backgroundImage: `url(${theme.assets["home-background"]})`
             }}
         >
             <section className={s['window-menu-container']}>
