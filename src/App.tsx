@@ -2,8 +2,8 @@ import { useState } from 'react';
 
 import { Button } from '@components/button';
 import { Input } from '@components/input';
+import { Loader } from '@components/loader';
 import { RoughSurface } from '@components/rough-surface';
-import { Loader } from '@components/spinner';
 import { useTheme } from '@themes';
 
 import { Icon } from './icons';

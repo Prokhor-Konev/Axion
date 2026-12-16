@@ -1,5 +1,7 @@
 package ru.axion.module;
 
+import ru.axion.models.project.CalculatedBar;
+import ru.axion.models.project.CalculatedResult;
 import ru.axion.models.project.StructureModel;
 import ru.axion.protocol.AxionHandler;
 import ru.axion.protocol.Request;
@@ -7,11 +9,14 @@ import ru.axion.protocol.Response;
 import ru.axion.models.project.Project;
 import ru.axion.services.FileService;
 import ru.axion.services.ObjectService;
+import ru.axion.services.ProcessorService;
 import ru.axion.services.ServiceRes;
+import ru.axion.utils.JSONUtils;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -100,22 +105,67 @@ public class ProjectsModule implements AxionModule {
         return Response.success(req.id(), Map.of("project", updateRes.data()));
     }
 
+    @SuppressWarnings("unused")
     @AxionHandler(moduleName = "projects", methodName = "updateModel")
     public Response updateModel(Request req) {
         Path projectPath = getProjectPath(req);
         ServiceRes<Project> prj = FileService.getProject(projectPath);
         if (prj.hasError()) throw new RuntimeException(prj.error().message(), prj.error().cause());
+        Map<String, ?> modelParams = (Map<String, ?>) req.params().get("model");
         StructureModel updatedModel = ObjectService
                 .operatate(prj.data().model())
                 .updateFields(
-                        List.of("bars", "nodes", "supports", "forces", "distributedLoads"),
-                        req.params()
+                        List.of("bars", "nodes", "supports", "forces", "distributedLoads", "id"),
+                        modelParams
                 ).get();
         Project updatedProject = ObjectService
                 .operatate(prj.data())
                 .updateFields(List.of("model"), Map.of("model", updatedModel))
+                .updateFields(List.of("updatedAt"), Map.of("updatedAt", Instant.now()))
                 .get();
+
+        ServiceRes<Void> updateRes = FileService.createJSONFile(
+                updatedProject.id().toString(),
+                projectPath.getParent(),
+                updatedProject
+        );
+        if (updateRes.hasError()) throw new RuntimeException(updateRes.error().message(), updateRes.error().cause());
         return Response.success(req.id(), Map.of("project", updatedProject));
     }
 
+    @SuppressWarnings("unused")
+    @AxionHandler(moduleName = "projects", methodName = "calculate")
+    public Response calculateProject(Request req) {
+        Path projectPath = getProjectPath(req);
+        Map<String, ?> modelParams = (Map<String, ?>) req.params().get("model");
+        if (modelParams == null) throw new IllegalArgumentException("Отсутсвует параметр модели");
+        ServiceRes<Project> prj = FileService.getProject(projectPath);
+        if (prj.hasError()) throw new RuntimeException(prj.error().message(), prj.error().cause());
+        Project project = prj.data();
+        StructureModel model = JSONUtils.MAPPER.convertValue(modelParams, StructureModel.class);
+        Project updatedProject = ObjectService
+                .operatate(project)
+                .updateFields(List.of("model", "updatedAt"), Map.of("model", model, "updatedAt", Instant.now()))
+                .get();
+
+        ServiceRes<Void> saveModelRes = FileService.createJSONFile(
+                updatedProject.id().toString(), projectPath.getParent(), updatedProject
+        );
+
+        if (saveModelRes.hasError())
+            throw new RuntimeException(saveModelRes.error().message(), saveModelRes.error().cause());
+
+        ServiceRes<CalculatedResult> results = ProcessorService.calculate(model);
+        if (results.hasError()) throw new RuntimeException(results.error().message(), results.error().cause());
+        Project prjWithRes = ObjectService
+                .operatate(updatedProject)
+                .updateFields(List.of("results"), Map.of("results", results.data()))
+                .get();
+        ServiceRes<Void> saveResults = FileService.createJSONFile(
+                prjWithRes.id().toString(), projectPath.getParent(), prjWithRes
+        );
+        if (saveResults.hasError())
+            throw new RuntimeException(saveResults.error().message(), saveResults.error().cause());
+        return Response.success(req.id(), Map.of("project", prjWithRes));
+    }
 }

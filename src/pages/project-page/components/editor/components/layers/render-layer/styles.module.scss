@@ -1,17 +1,16 @@
-.container {
+.canvas {
     width: 100%;
     height: 100%;
     position: absolute;
     inset: 0;
     z-index: 2;
 
-    .canvas {
-        width: 100%;
-        height: 100%;
-        --opacity-transition: .8s ease opacity;
+    --opacity-transition: .8s ease opacity;
 
+    .container {
         * {
-            transition: var(--opacity-transition),
+            transition:
+                var(--opacity-transition),
                 .1s linear stroke,
                 .1s linear fill,
                 .1s linear transform;

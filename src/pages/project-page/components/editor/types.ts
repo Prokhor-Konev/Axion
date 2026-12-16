@@ -1,39 +1,31 @@
 import React from 'react';
 
-import {
+
+import type {
+    Polynomial,
     StructureBar, StructureDistributedLoad, StructureForce, StructureModel, StructureNode,
     StructureSupport
 } from '@api/projects-api/types';
-import { AvailableIcons } from '@icons/icons-config';
 
 
-export enum EditorTool {
-    SELECT = 'select',
-    BAR = 'bar',
-    SUPPORT = 'support',
-    FORCE = 'force',
-    DISTRIBUTED_LOAD = 'distributed-load',
-    DIVIDE = 'divide',
-    DELETE = 'delete'
-}
+import type { DiagrammType } from '@store/editor-results.store';
 
-export interface EditorToolItem {
-    type: EditorTool;
-    label: string;
-    shortcut?: string;
-    iconType: AvailableIcons;
-}
 
 export type EditorViewport = {
     scale: number;
     offsetX: number;
+    offsetY: number;
 };
+
+export type ViewportSize = {
+    width: number;
+    height: number;
+}
 
 export type EditorLayerProps = {
     width: number;
     height: number;
     viewBox: string;
-    viewport: EditorViewport;
 }
 
 export interface LayoutCoordinates {
@@ -88,6 +80,7 @@ export type ElementInteractionProps<T> = {
     onHoverAction: (props: ElementInteractionHoverProps) => void;
 }
 
+
 export type ElementInteractionSelectProps = {
     id: string;
     type: LayoutElementType;
@@ -112,7 +105,7 @@ export type DeleteChoises = {
 }
 
 export type ElementsToDelete = {
-    [K in keyof StructureModel as `deleted${Capitalize<string & K>}`]: StructureModel[K]
+    [K in keyof Omit<StructureModel, 'id'> as `deleted${Capitalize<string & K>}`]: StructureModel[K]
 }
 
 export type DivideMode = 'divide' | 'keep';
@@ -124,3 +117,45 @@ export type DivideChoices = {
     elastic: DivideMode;
     stress: DivideMode;
 }
+
+export type DiagrammPoint = {
+    x: number;
+    y: number;
+    q?: {
+        x: number;
+        y: number;
+    };
+}
+
+export type DiagrammBarData = {
+    barId: string;
+    x1: number;
+    x2: number;
+    barLength: number;
+    points: DiagrammPoint[];
+}
+
+export type DiagrammDimensions = {
+    min: number;
+    max: number;
+    height: number;
+}
+
+export type DiagrammInteractionSelectProps = {
+    type: DiagrammType;
+    e: React.MouseEvent<SVGElement>;
+}
+
+export type DiagrammInteractionHoverProps = {
+    type: DiagrammType;
+    action: 'enter' | 'leave';
+}
+
+export type DiagrammInteractionProps = {
+    /** Событие при нажатии на элемент */
+    onSelect: (props: DiagrammInteractionSelectProps) => void;
+    /** События при наведении мыши */
+    onHoverAction: (props: DiagrammInteractionHoverProps) => void;
+}
+
+export type Polynomials = { polynomial: Polynomial, barLength: number }[];

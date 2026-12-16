@@ -1,8 +1,8 @@
 import React from 'react';
 import {
-    AlertTriangle, CheckCircle, ChevronDown, Edit2, ExternalLink, Grid, Home, Icon, Info, List,
-    Maximize, Minimize, Minus, MousePointer, Plus, Scissors, Search, Trash2, X, XCircle, ZoomIn,
-    ZoomOut
+    AlertTriangle, ArrowLeft, ArrowRight, BarChart2, CheckCircle, ChevronDown, Cpu, Edit2,
+    ExternalLink, Grid, Home, Icon, Info, List, Maximize, Minimize, Minus, MousePointer, Package,
+    Plus, Save, Scissors, Search, Trash2, X, XCircle, ZoomIn, ZoomOut
 } from 'react-feather';
 
 import { Themes } from '@themes';
@@ -47,7 +47,13 @@ const CONFIG = {
     'divide': { dark: Scissors, light: Scissors },
     'zoom-in': { dark: ZoomIn, light: ZoomIn },
     'zoom-out': { dark: ZoomOut, light: ZoomOut },
-    'reset-zoom': { dark: ZoomCancelIcon, light: ZoomCancelIcon }
+    'reset-zoom': { dark: ZoomCancelIcon, light: ZoomCancelIcon },
+    'save': { dark: Save, light: Save },
+    'arrow-left': { dark: ArrowLeft, light: ArrowLeft },
+    'arrow-right': { dark: ArrowRight, light: ArrowRight },
+    'model': { dark: Package, light: Package },
+    'results': { dark: BarChart2, light: BarChart2 },
+    'solve': { dark: Cpu, light: Cpu }
 } satisfies ConfigType<string>
 
 export type AvailableIcons = keyof typeof CONFIG;

@@ -7,9 +7,9 @@ public record StructureBar(
         int number,
         UUID startNodeId,
         UUID endNodeId,
-        float length,
-        float area,
-        float elastic,
-        float stress
+        double length,
+        double area,
+        double elastic,
+        double stress
 ) {
 }

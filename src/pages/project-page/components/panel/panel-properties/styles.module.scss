@@ -1,0 +1,118 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 8px 16px;
+    width: 100%;
+    height: 100%;
+    outline: 0;
+    text-align: start;
+
+    .title {
+        width: 100%;
+        user-select: none;
+        font-size: var(--header);
+    }
+}
+
+.properties {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+
+    .property {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        width: 100%;
+
+        &:has(.readonly) {
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .label {
+            font-size: var(--base);
+            color: var(--text);
+        }
+
+        .readonly {
+            font-size: var(--base);
+            color: var(--gray-1);
+            padding: 8px 12px;
+        }
+
+        .error {
+            font-size: var(--sm);
+            color: var(--danger);
+            padding-left: 4px;
+            white-space: wrap;
+        }
+
+        .direction-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 44px;
+                height: 40px;
+                border: 1px solid var(--stroke);
+                border-radius: 8px;
+                background: var(--bg);
+                color: var(--text);
+                cursor: pointer;
+                transition: .15s;
+
+                &:hover:not(:disabled) {
+                    border-color: var(--accent);
+                }
+
+                &.active {
+                    background: var(--accent);
+                    color: white;
+                    border-color: var(--accent);
+                }
+
+                &:disabled {
+                    opacity: .35;
+                    cursor: not-allowed;
+                }
+            }
+        }
+    }
+}
+
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.empty-properties {
+    font-size: var(--base);
+    color: var(--gray-1);
+    user-select: none;
+    white-space: normal;
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: .5s linear fade-in;
+}

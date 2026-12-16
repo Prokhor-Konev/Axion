@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { useShallow } from 'zustand/shallow';
 
 import { useSettingsStore } from '@src/store/settings.store';
+import { DiagrammType } from '@store/editor-results.store';
 
 import { THEMES } from './config';
 
@@ -21,6 +22,9 @@ export interface Theme {
         'danger': string;
         'success': string;
         'distributed': string;
+        [DiagrammType.NX]: string;
+        [DiagrammType.SIGMA_X]: string;
+        [DiagrammType.UX]: string;
     },
     assets: {
         'home-background': string;

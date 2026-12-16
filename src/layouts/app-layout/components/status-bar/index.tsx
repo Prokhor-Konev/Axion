@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
+import { Loader } from '@components/loader';
 import { RoughSurface } from '@components/rough-surface';
-import { Loader } from '@components/spinner';
 
 import s from './styles.module.scss';
 

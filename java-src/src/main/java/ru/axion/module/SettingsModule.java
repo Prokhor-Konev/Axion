@@ -22,14 +22,6 @@ public class SettingsModule implements AxionModule {
             "dark",
             List.of(
                     new PanelSetting(
-                            PanelType.TOOLS,
-                            PanelPosition.LEFT,
-                            "Инструменты",
-                            true,
-                            false,
-                            0
-                    ),
-                    new PanelSetting(
                             PanelType.PROJECT,
                             PanelPosition.LEFT,
                             "Проект",
@@ -39,7 +31,7 @@ public class SettingsModule implements AxionModule {
                     ),
                     new PanelSetting(
                             PanelType.STRUCTURE,
-                            PanelPosition.RIGHT,
+                            PanelPosition.LEFT,
                             "Структура",
                             true,
                             false,

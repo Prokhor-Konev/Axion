@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
-import { useShallow } from 'zustand/shallow';
 
-import { useEditorStore } from '@src/store/editor.store';
+import { useModeModel } from '@hooks/useModeModel';
 
+import { EDITOR_CONFIG } from '../../config';
 import { useElementColor } from '../../hooks/useElementColor';
 import { useAreaRank } from '../../hooks/useElementRanking';
 import { useSelectedOpacity } from '../../hooks/useSelectedOpacity';
@@ -10,17 +10,22 @@ import { ElementInteractionProps, ElementProps, LayoutSupport } from '../../type
 
 
 export const SupportElement: React.FC<ElementProps<LayoutSupport>> = ({ data, preview = false }) => {
-    const { model } = useEditorStore(useShallow(s => ({ ...s })));
+    const bars = useModeModel().bars;
     const color = useElementColor(data.id, preview);
     const opacity = useSelectedOpacity(data.id);
+    const { width, height, hatchStep } = EDITOR_CONFIG.dimensions.support;
 
     const maxArea = useMemo(() => {
-        const areas = model.bars
+        const areas = bars
             .filter(b => b.endNodeId === data.nodeId || b.startNodeId === data.nodeId)
             .map(b => b.area);
         return Math.max(0, ...areas);
-    }, [model.bars, data.nodeId]);
+    }, [bars, data.nodeId]);
     const offsetY = useAreaRank(maxArea) / 2;
+    const nowOffset = maxArea !== 0 ? offsetY : 0;
+
+    const hatchCount = Math.max(2, Math.floor(width / hatchStep));
+    const step = width / hatchCount;
 
     return (
         <g
@@ -29,10 +34,14 @@ export const SupportElement: React.FC<ElementProps<LayoutSupport>> = ({ data, pr
             fill={color}
             filter='url(#outline)'
         >
-            <g transform={`translate(${data.x1} ${data.y + offsetY})`} opacity={preview ? 0.5 : opacity}>
-                <path d="M 0 4 L -12 22 H 12 Z" />
-                <path d="M -15 25 H 15" />
-                <path d="M -12 29 L -15 32 M -4 29 L -7 32 M 4 29 L 1 32 M 12 29 L 9 32" />
+            <g transform={`translate(${data.x1} ${data.y + nowOffset})`} opacity={preview ? 0.5 : opacity}>
+                <path d={`M 0 4 L ${-width / 2 + 4} ${height - 4} H ${width / 2 - 4} Z`} />
+                <path d={`M ${-width / 2} ${height - 3} H ${width / 2}`} />
+                <path d={Array.from({ length: hatchCount }, (_, i) => {
+                    const x = -width / 2 + step * (i + 0.5)
+                    return `M ${x} ${height} L ${x - 3} ${height + 3}`
+                }).join(' ')}
+                />
             </g>
         </g>
     )
@@ -43,24 +52,25 @@ export const SupportInteraction: React.FC<ElementInteractionProps<LayoutSupport>
     onSelect,
     onHoverAction
 }) => {
-    const { model } = useEditorStore(useShallow(s => ({ ...s })));
+    const bars = useModeModel().bars;
 
     const maxArea = useMemo(() => {
-        const areas = model.bars
+        const areas = bars
             .filter(b => b.endNodeId === data.nodeId || b.startNodeId === data.nodeId)
             .map(b => b.area);
         return Math.max(0, ...areas);
-    }, [model.bars, data.nodeId]);
+    }, [bars, data.nodeId]);
     const offsetY = useAreaRank(maxArea) / 2;
+    const nowOffset = maxArea !== 0 ? offsetY : 0;
 
     return <rect
         onClick={e => onSelect({ id: data.id, type: 'support', e })}
         onPointerEnter={() => onHoverAction({ id: data.id, type: 'support', action: 'enter' })}
         onPointerLeave={() => onHoverAction({ id: data.id, type: 'support', action: 'leave' })}
-        x={data.x1 - 16}
-        y={data.y + offsetY}
-        width={32}
-        height={32}
+        x={data.x1 - EDITOR_CONFIG.dimensions.support.interactionSize / 2}
+        y={data.y + nowOffset}
+        width={EDITOR_CONFIG.dimensions.support.interactionSize}
+        height={EDITOR_CONFIG.dimensions.support.interactionSize}
         opacity={0}
     />
 }

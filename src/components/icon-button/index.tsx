@@ -33,10 +33,17 @@ type Props = {
     base?: StateProps;
     /** Настройки активного состояния */
     active?: StateProps;
+    /** Настройки выбранного состояния (для toggle-кнопок) */
+    select?: StateProps;
+    /** Является ли кнопка выбранной (для toggle-кнопок) */
+    selected?: boolean;
+    /** Является ли кнопка выключенной */
+    disabled?: boolean;
 }
 
 const DEFAULT_BASE_STATE: StateProps = { fill: 'transparent', stroke: 'stroke', iconColor: 'stroke' };
 const DEFAULT_ACTIVE_STATE: StateProps = { fill: 'accent', stroke: 'stroke', iconColor: 'stroke' };
+const DEFAULT_SELECT_STATE: StateProps = { fill: 'accent', stroke: 'stroke', iconColor: 'stroke' };
 
 export const IconButton: React.FC<Props> = ({
     iconType,
@@ -44,15 +51,19 @@ export const IconButton: React.FC<Props> = ({
     size,
     active = {},
     base = {},
+    select = {},
+    selected = false,
+    disabled = false,
     onClick
 }) => {
     const [hoverFocus, setHoverFocus] = useState<{ hovered: boolean, focused: boolean }>({ hovered: false, focused: false });
 
-    const [stateType, state] = useMemo<['active' | 'base', StateProps]>(() => {
+    const [stateType, state] = useMemo<['active' | 'base' | 'select', StateProps]>(() => {
         const isActive = [hoverFocus.focused, hoverFocus.hovered].includes(true);
+        if (selected) return ['select', merge({ ...DEFAULT_SELECT_STATE }, { ...select ?? active ?? base })];
         if (isActive) return ['active', merge({ ...DEFAULT_ACTIVE_STATE }, { ...active ?? base })];
         return ['base', merge({ ...DEFAULT_BASE_STATE }, { ...base })];
-    }, [hoverFocus, base, active])
+    }, [hoverFocus, selected, base, active])
 
     return (
         <RoughSurface
@@ -61,18 +72,23 @@ export const IconButton: React.FC<Props> = ({
                 width: size && ((size || 0) > iconSize + 16) ? size : iconSize + 16,
                 height: size && ((size || 0) > iconSize + 16) ? size : iconSize + 16
             }}
-            style={{ background: 'none', cursor: 'pointer' }}
+            style={{
+                background: 'none',
+                cursor: disabled ? 'not-allowed' : 'pointer',
+                opacity: disabled ? 0.35 : 1
+            }}
             states={{
                 normal: { fill: state.fill, stroke: state.stroke },
             }}
             on={{
-                click: onClick,
+                click: !disabled ? onClick : undefined,
                 hovered: () => setHoverFocus(p => ({ ...p, hovered: true })),
                 unhovered: () => setHoverFocus(p => ({ ...p, hovered: false })),
                 focused: () => setHoverFocus(p => ({ ...p, focused: true })),
                 blured: () => setHoverFocus(p => ({ ...p, focused: false })),
             }}
-            needFocus
+            needFocus={!disabled && !selected}
+            needHover={!disabled && !selected}
         >
             <Icon
                 type={stateType === 'active' ? state.anotherType ?? iconType : iconType}

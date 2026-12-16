@@ -5,6 +5,6 @@ import java.util.UUID;
 public record StructureDistributedLoad(
         UUID id,
         UUID barId,
-        float value
+        double value
 ) {
 }

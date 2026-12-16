@@ -1,83 +1,104 @@
 import React, { useMemo } from 'react';
-import { useShallow } from 'zustand/shallow';
 
-import { useEditorStore } from '@src/store/editor.store';
+import { useModeModel } from '@hooks/useModeModel';
+import { useTheme } from '@themes';
 
+import { EDITOR_CONFIG } from '../../config';
 import { useElementColor } from '../../hooks/useElementColor';
-import { useAreaRank } from '../../hooks/useElementRanking';
 import { useSelectedOpacity } from '../../hooks/useSelectedOpacity';
 import { ElementInteractionProps, ElementProps, LayoutDistributedLoad } from '../../types';
+import { getMaxBarHeight } from '../../utils/ranking';
+import { AdaptiveText } from './AdaptiveText';
 
 
-const ARROW_LENGTH = 20;
-const LINE_LENGTH = 10;
-const ARROW_HEAD_LENGTH = 10;
-const HEIGHT = 2;
-const ARROW_HEAD_HALF_HEIGHT = 6;
-const BAR_GAP = 0;
-const NODE_OFFSET = 4;
+const {
+    arrowHeadHalfHeight,
+    arrowHeadLength,
+    arrowLength,
+    fontSize,
+    valueOffset,
+    height,
+    lineLength,
+    nodeOffset
+} = EDITOR_CONFIG.dimensions.distributedLoad;
 
 export const DistributedLoadElement: React.FC<ElementProps<LayoutDistributedLoad>> = ({ data, preview = false }) => {
-    const { model } = useEditorStore(useShallow(s => ({ ...s })));
+    const { theme } = useTheme();
+    const model = useModeModel();
     const color = useElementColor(data.id, preview, { base: 'distributed', hover: 'gray-1', preview: 'distributed' });
     const opacity = useSelectedOpacity(data.id);
-    
-    const barArea = model.bars.find(b => b.id === data.barId)?.area ?? 0;
-    const offsetY = barArea > 0
-        ? useAreaRank(barArea) / 2 + BAR_GAP + ARROW_HEAD_HALF_HEIGHT * 2 + HEIGHT
-        : 0;
 
     const direction = data.value >= 0 ? 1 : -1;
-    const { x1, x2 } = { x1: data.x1 + NODE_OFFSET, x2: data.x2 - NODE_OFFSET };
+    const { x1, x2 } = { x1: data.x1 + nodeOffset, x2: data.x2 - nodeOffset };
+
     const arrows = useMemo(() => {
         const length = x2 - x1;
-        const count = Math.max(1, Math.floor(length / ARROW_LENGTH));
-        const arrowLength = Math.min(ARROW_LENGTH, length);
+        const count = Math.max(1, Math.floor(length / arrowLength));
+        const aLength = Math.min(arrowLength, length);
 
         return Array.from({ length: count }, (_, i) => {
-            const start = x1 + (length / count) * (i + 0.5) - arrowLength / 2;
+            const start = x1 + (length / count) * (i + 0.5) - aLength / 2;
             return direction > 0
                 ? start
-                : start + arrowLength;
+                : start + aLength;
         })
     }, [data]);
+    const maxBarHeight = useMemo(() => getMaxBarHeight(model), [model]);
 
     return (
-        <g
-            style={{ '--rrf-fill-color': color } as React.CSSProperties}
-            stroke={color}
-            fill={color}
-            opacity={preview ? 0.5 : opacity}
-            filter="url(#outline)"
-        >
-            <path
-                style={{ '--rrf-fill-color': 'var(--gray-1)' } as React.CSSProperties}
-                stroke={'var(--gray-1)'}
-                fill={'var(--gray-1)'}
-                strokeWidth={1}
-                d={`M ${x1} ${data.y} L ${x1} ${data.y - offsetY}`}
-            />
-            <path
-                style={{ '--rrf-fill-color': 'var(--gray-1)' } as React.CSSProperties}
-                stroke={'var(--gray-1)'}
-                fill={'var(--gray-1)'}
-                strokeWidth={1}
-                d={`M ${x2} ${data.y} L ${x2} ${data.y - offsetY}`}
-            />
-            {arrows.map((x, i) => (
-                <g key={i} transform={`translate(${x} ${data.y - offsetY})`}>
-                    <path d={`
-                        M 0 ${-(HEIGHT / 2)}
-                        L ${direction * LINE_LENGTH} ${-(HEIGHT / 2)}
-                        L ${direction * LINE_LENGTH} ${-(HEIGHT / 2 + ARROW_HEAD_HALF_HEIGHT)}
-                        L ${direction * ARROW_HEAD_LENGTH + LINE_LENGTH * direction} 0
-                        L ${direction * LINE_LENGTH} ${HEIGHT / 2 + ARROW_HEAD_HALF_HEIGHT}
-                        L ${direction * LINE_LENGTH} ${HEIGHT / 2}
-                        L 0 ${HEIGHT / 2}
+        <g>
+            <g
+                style={{ '--rrf-fill-color': color } as React.CSSProperties}
+                stroke={color}
+                fill={color}
+                opacity={preview ? 0.5 : opacity}
+                filter="url(#outline)"
+            >
+                {arrows.map((x, i) => (
+                    <g key={i} transform={`translate(${x} ${data.y})`}>
+                        <path d={`
+                        M 0 ${-(height / 2)}
+                        L ${direction * lineLength} ${-(height / 2)}
+                        L ${direction * lineLength} ${-(height / 2 + arrowHeadHalfHeight)}
+                        L ${direction * arrowHeadLength + lineLength * direction} 0
+                        L ${direction * lineLength} ${height / 2 + arrowHeadHalfHeight}
+                        L ${direction * lineLength} ${height / 2}
+                        L 0 ${height / 2}
                         Z
                     `} />
+                    </g>
+                ))}
+            </g>
+            {!preview
+                ? <g>
+                    <g filter='url(#outline)'>
+                        <path
+                            d={`
+                            M ${(x2 + x1) / 2 - maxBarHeight / 4} ${data.y - height}
+                            L ${(x2 + x1) / 2} ${data.y - height - maxBarHeight / 2 - valueOffset + fontSize / 2}
+                        `}
+                            stroke={theme.colors['gray-1']}
+                            fill={'none'}
+                        />
+                        <circle
+                            cx={(x2 + x1) / 2 - maxBarHeight / 4}
+                            cy={data.y - height}
+                            r={2}
+                            stroke={theme.colors['gray-1']}
+                            fill={theme.colors['gray-1']}
+                        />
+                    </g>
+                    <AdaptiveText
+                        x={(data.x2 + data.x1) / 2}
+                        y={data.y - height - maxBarHeight / 2 - valueOffset}
+                        fontSize={fontSize}
+                        color='distributed'
+                        maxWidth={data.x2 - data.x1}
+                        text={`${Math.abs(data.value) === 1 ? '' : Math.abs(data.value)}q`}
+                    />
                 </g>
-            ))}
+                : null
+            }
         </g>
     );
 };
@@ -87,21 +108,14 @@ export const DistributedLoadInteraction: React.FC<ElementInteractionProps<Layout
     onSelect,
     onHoverAction
 }) => {
-    const { model } = useEditorStore(useShallow(s => ({ ...s })));
-
-    const barArea = model.bars.find(b => b.id === data.barId)?.area ?? 0;
-    const offsetY = barArea > 0
-        ? useAreaRank(barArea) / 2 + BAR_GAP + ARROW_HEAD_HALF_HEIGHT * 2 + HEIGHT
-        : 0;
-
     return <rect
         onClick={e => onSelect({ id: data.id, type: 'distributedLoad', e })}
         onPointerEnter={() => onHoverAction({ id: data.id, type: 'distributedLoad', action: 'enter' })}
         onPointerLeave={() => onHoverAction({ id: data.id, type: 'distributedLoad', action: 'leave' })}
-        x={data.x1 + NODE_OFFSET}
-        y={data.y - (ARROW_HEAD_HALF_HEIGHT * 2 + HEIGHT) / 2 - offsetY}
-        width={data.x2 - data.x1 - NODE_OFFSET * 2}
-        height={ARROW_HEAD_HALF_HEIGHT * 2 + HEIGHT}
+        x={data.x1 + nodeOffset}
+        y={data.y - (arrowHeadHalfHeight * 2 + height) / 2}
+        width={data.x2 - data.x1 - nodeOffset * 2}
+        height={arrowHeadHalfHeight * 2 + height}
         opacity={0}
     />
 }

@@ -1,0 +1,699 @@
+[
+    {
+        "title": "Простая задача №1",
+        "value": "simple-task-1",
+        "model": {
+            "bars": [
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "number": 1,
+                    "startNodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "endNodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b"
+                }
+            ],
+            "distributedLoads": [],
+            "forces": [
+                {
+                    "nodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "value": 1,
+                    "id": "422c1c45-706d-40dc-952b-a435766d3f50"
+                }
+            ],
+            "nodes": [
+                {
+                    "id": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "number": 2,
+                    "x": 1
+                }
+            ],
+            "supports": [
+                {
+                    "id": "bf24e269-e813-4618-84de-068968caf282",
+                    "nodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41"
+                }
+            ],
+            "id": "f49bb43b-0a39-4df2-92fd-b8c2b48de555"
+        }
+    },
+    {
+        "title": "Простая задача №2",
+        "value": "simple-task-2",
+        "model": {
+            "bars": [
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "number": 1,
+                    "startNodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "endNodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b"
+                }
+            ],
+            "distributedLoads": [],
+            "forces": [
+                {
+                    "nodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "value": 1,
+                    "id": "5d446001-3e56-4220-8650-b119fd58c6f2"
+                }
+            ],
+            "nodes": [
+                {
+                    "id": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "number": 2,
+                    "x": 1
+                }
+            ],
+            "supports": [
+                {
+                    "nodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "id": "fae55205-07eb-4e82-a133-5f7694f30164"
+                }
+            ],
+            "id": "cd2102d5-584c-4973-889c-f203f4172449"
+        }
+    },
+    {
+        "title": "Простая задача №3",
+        "value": "simple-task-3",
+        "model": {
+            "bars": [
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "number": 1,
+                    "startNodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "endNodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b"
+                }
+            ],
+            "distributedLoads": [
+                {
+                    "barId": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "value": 1,
+                    "id": "82b3d858-bb67-4ac7-894e-e3c7587088ea"
+                }
+            ],
+            "forces": [],
+            "nodes": [
+                {
+                    "id": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "number": 2,
+                    "x": 1
+                }
+            ],
+            "supports": [
+                {
+                    "nodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "id": "289af985-9eb9-4619-86a5-81258a0c7696"
+                }
+            ],
+            "id": "669e9e0c-4f58-4a33-bf2b-993e6c64dee9"
+        }
+    },
+    {
+        "title": "Простая задача №4",
+        "value": "simple-task-4",
+        "model": {
+            "bars": [
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "number": 1,
+                    "startNodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "endNodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b"
+                }
+            ],
+            "distributedLoads": [
+                {
+                    "barId": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "value": 1,
+                    "id": "82b3d858-bb67-4ac7-894e-e3c7587088ea"
+                }
+            ],
+            "forces": [],
+            "nodes": [
+                {
+                    "id": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "number": 2,
+                    "x": 1
+                }
+            ],
+            "supports": [
+                {
+                    "nodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "id": "289af985-9eb9-4619-86a5-81258a0c7696"
+                },
+                {
+                    "nodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "id": "88d19483-5831-4bc3-86e7-71242d1782ce"
+                }
+            ],
+            "id": "2f88a43d-3fc9-4c19-abba-5b1d28b9956d"
+        }
+    },
+    {
+        "title": "Простая задача №5",
+        "value": "simple-task-5",
+        "model": {
+            "bars": [
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "number": 1,
+                    "startNodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "endNodeId": "822eea6a-57d0-46ea-b59a-f415ad8c1c78"
+                },
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "a8696e8e-9d1a-4591-9009-959c7e50742b",
+                    "number": 2,
+                    "startNodeId": "822eea6a-57d0-46ea-b59a-f415ad8c1c78",
+                    "endNodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b"
+                }
+            ],
+            "distributedLoads": [
+                {
+                    "barId": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "value": 1,
+                    "id": "82b3d858-bb67-4ac7-894e-e3c7587088ea"
+                },
+                {
+                    "barId": "a8696e8e-9d1a-4591-9009-959c7e50742b",
+                    "value": -1,
+                    "id": "b35713cb-247f-458e-afc7-6cc654401b92"
+                }
+            ],
+            "forces": [],
+            "nodes": [
+                {
+                    "id": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "822eea6a-57d0-46ea-b59a-f415ad8c1c78",
+                    "x": 1,
+                    "number": 2
+                },
+                {
+                    "id": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "number": 3,
+                    "x": 2
+                }
+            ],
+            "supports": [
+                {
+                    "nodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "id": "289af985-9eb9-4619-86a5-81258a0c7696"
+                },
+                {
+                    "nodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "id": "88d19483-5831-4bc3-86e7-71242d1782ce"
+                }
+            ],
+            "id": "dba84398-6966-4db3-baca-eb5ee9aa12d3"
+        }
+    },
+    {
+        "title": "Задача №1",
+        "value": "task-1",
+        "model": {
+            "bars": [
+                {
+                    "length": 3,
+                    "area": 2,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "b791def5-18b5-43c2-b50f-f9c9170220fa",
+                    "number": 1,
+                    "startNodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "endNodeId": "822eea6a-57d0-46ea-b59a-f415ad8c1c78"
+                },
+                {
+                    "length": 2,
+                    "area": 3,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "a8696e8e-9d1a-4591-9009-959c7e50742b",
+                    "number": 2,
+                    "startNodeId": "822eea6a-57d0-46ea-b59a-f415ad8c1c78",
+                    "endNodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b"
+                }
+            ],
+            "distributedLoads": [],
+            "forces": [
+                {
+                    "nodeId": "822eea6a-57d0-46ea-b59a-f415ad8c1c78",
+                    "value": 26,
+                    "id": "8ecb2ecd-ba8c-437e-8181-b307123d506c"
+                }
+            ],
+            "nodes": [
+                {
+                    "id": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "822eea6a-57d0-46ea-b59a-f415ad8c1c78",
+                    "x": 3,
+                    "number": 2
+                },
+                {
+                    "id": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "number": 3,
+                    "x": 5
+                }
+            ],
+            "supports": [
+                {
+                    "nodeId": "6724095a-e498-4f0b-ab5a-bbd612231c41",
+                    "id": "289af985-9eb9-4619-86a5-81258a0c7696"
+                },
+                {
+                    "nodeId": "d85ddba7-4264-41c4-a2bc-c651e0a18c8b",
+                    "id": "36510746-a16a-4278-b7d0-65251b89b69a"
+                }
+            ],
+            "id": "9e3e22f0-e261-4ce6-9517-3957a76ebc31"
+        }
+    },
+    {
+        "title": "Задача №2",
+        "value": "task-2",
+        "model": {
+            "bars": [
+                {
+                    "length": 1,
+                    "area": 3,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "3d6626ee-e2b3-4183-8d41-c3546564aaa5",
+                    "number": 1,
+                    "startNodeId": "58623e5a-3422-4f62-9b6a-9668c4fa7e37",
+                    "endNodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df"
+                },
+                {
+                    "length": 2,
+                    "area": 2,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "7d04b610-cccb-4ea2-b7bd-37e837542976",
+                    "number": 2,
+                    "startNodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "endNodeId": "65550a58-5488-4bff-9e81-03a4f77689e7"
+                },
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "0d62526a-48af-4a35-9f56-2b5c82edfc86",
+                    "number": 3,
+                    "startNodeId": "65550a58-5488-4bff-9e81-03a4f77689e7",
+                    "endNodeId": "b7220e03-f80e-4529-badc-2f2e550b763f"
+                }
+            ],
+            "distributedLoads": [],
+            "forces": [
+                {
+                    "nodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "value": 3,
+                    "id": "288136c8-7b81-4b6f-8d7e-e064aa52a481"
+                },
+                {
+                    "nodeId": "65550a58-5488-4bff-9e81-03a4f77689e7",
+                    "value": 1,
+                    "id": "7e945fb2-0c78-4535-8050-0190bc63cd8b"
+                }
+            ],
+            "nodes": [
+                {
+                    "id": "58623e5a-3422-4f62-9b6a-9668c4fa7e37",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "number": 2,
+                    "x": 1
+                },
+                {
+                    "id": "65550a58-5488-4bff-9e81-03a4f77689e7",
+                    "number": 3,
+                    "x": 3
+                },
+                {
+                    "id": "b7220e03-f80e-4529-badc-2f2e550b763f",
+                    "number": 4,
+                    "x": 4
+                }
+            ],
+            "supports": [
+                {
+                    "id": "3132a2b9-24b8-4103-bedf-af037ffea2dc",
+                    "nodeId": "58623e5a-3422-4f62-9b6a-9668c4fa7e37"
+                },
+                {
+                    "nodeId": "b7220e03-f80e-4529-badc-2f2e550b763f",
+                    "id": "c21af6c5-cc7d-4edb-b9b6-47682bbfee47"
+                }
+            ],
+            "id": "aab8a491-79cd-4785-97be-e7c744bce2bb"
+        }
+    },
+    {
+        "title": "Задача №3",
+        "value": "task-3",
+        "model": {
+            "id": "ec995054-9e5d-4c3f-950c-c49efae8b1ba",
+            "nodes": [
+                {
+                    "id": "58623e5a-3422-4f62-9b6a-9668c4fa7e37",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "number": 2,
+                    "x": 1
+                },
+                {
+                    "id": "65550a58-5488-4bff-9e81-03a4f77689e7",
+                    "number": 3,
+                    "x": 3
+                }
+            ],
+            "bars": [
+                {
+                    "length": 2,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "3d6626ee-e2b3-4183-8d41-c3546564aaa5",
+                    "number": 1,
+                    "startNodeId": "58623e5a-3422-4f62-9b6a-9668c4fa7e37",
+                    "endNodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df"
+                },
+                {
+                    "length": 1,
+                    "area": 2,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "7d04b610-cccb-4ea2-b7bd-37e837542976",
+                    "number": 2,
+                    "startNodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "endNodeId": "65550a58-5488-4bff-9e81-03a4f77689e7"
+                }
+            ],
+            "supports": [
+                {
+                    "id": "3132a2b9-24b8-4103-bedf-af037ffea2dc",
+                    "nodeId": "58623e5a-3422-4f62-9b6a-9668c4fa7e37"
+                },
+                {
+                    "nodeId": "65550a58-5488-4bff-9e81-03a4f77689e7",
+                    "id": "019f42c4-0301-4d4f-93ae-c78d551a38fe"
+                }
+            ],
+            "forces": [
+                {
+                    "nodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "value": -4,
+                    "id": "c5cf75d6-3ff6-4c9e-b37b-9b52d6143f40"
+                }
+            ],
+            "distributedLoads": [
+                {
+                    "barId": "3d6626ee-e2b3-4183-8d41-c3546564aaa5",
+                    "value": 1,
+                    "id": "b721fa95-f875-4fb8-b81c-1c5e2c456dae"
+                }
+            ]
+        }
+    },
+    {
+        "title": "Задача №4",
+        "value": "task-4",
+        "model": {
+            "id": "341de118-43ff-4203-9b07-22cabfca070c",
+            "nodes": [
+                {
+                    "id": "58623e5a-3422-4f62-9b6a-9668c4fa7e37",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "number": 2,
+                    "x": 2
+                },
+                {
+                    "id": "65550a58-5488-4bff-9e81-03a4f77689e7",
+                    "number": 3,
+                    "x": 3
+                }
+            ],
+            "bars": [
+                {
+                    "length": 2,
+                    "area": 2,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "3d6626ee-e2b3-4183-8d41-c3546564aaa5",
+                    "number": 1,
+                    "startNodeId": "58623e5a-3422-4f62-9b6a-9668c4fa7e37",
+                    "endNodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df"
+                },
+                {
+                    "length": 1,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1,
+                    "id": "7d04b610-cccb-4ea2-b7bd-37e837542976",
+                    "number": 2,
+                    "startNodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "endNodeId": "65550a58-5488-4bff-9e81-03a4f77689e7"
+                }
+            ],
+            "supports": [
+                {
+                    "id": "3132a2b9-24b8-4103-bedf-af037ffea2dc",
+                    "nodeId": "58623e5a-3422-4f62-9b6a-9668c4fa7e37"
+                }
+            ],
+            "forces": [
+                {
+                    "nodeId": "07b39fce-8141-49fb-ab33-d47b2a75f1df",
+                    "value": -2,
+                    "id": "c5cf75d6-3ff6-4c9e-b37b-9b52d6143f40"
+                }
+            ],
+            "distributedLoads": [
+                {
+                    "barId": "7d04b610-cccb-4ea2-b7bd-37e837542976",
+                    "value": 1,
+                    "id": "798826e6-8013-47e3-9ed7-2c4598270a1c"
+                }
+            ]
+        }
+    },
+    {
+        "title": "КР",
+        "value": "kr",
+        "model": {
+            "id": "e23823ca-9a5e-4dde-bc84-b0a44cb131a3",
+            "nodes": [
+                {
+                    "id": "04cb82e6-b9b3-4d8f-881d-a68e1ab4d660",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "6f82583e-859d-4c36-b1c0-c44f0017c9d9",
+                    "x": 2,
+                    "number": 2
+                },
+                {
+                    "id": "98e1cdd1-7b30-4064-b231-aa22316ffd57",
+                    "x": 4,
+                    "number": 3
+                },
+                {
+                    "id": "69753559-ca04-4e27-9945-e252858fb615",
+                    "x": 8,
+                    "number": 4
+                }
+            ],
+            "bars": [
+                {
+                    "id": "a5ba03fc-349c-4c6a-8601-68509d1c30f8",
+                    "number": 1,
+                    "startNodeId": "04cb82e6-b9b3-4d8f-881d-a68e1ab4d660",
+                    "endNodeId": "6f82583e-859d-4c36-b1c0-c44f0017c9d9",
+                    "length": 2,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1
+                },
+                {
+                    "id": "197785d4-fe26-44e3-92dc-3049a06e250f",
+                    "number": 2,
+                    "startNodeId": "6f82583e-859d-4c36-b1c0-c44f0017c9d9",
+                    "endNodeId": "98e1cdd1-7b30-4064-b231-aa22316ffd57",
+                    "length": 2,
+                    "area": 2,
+                    "elastic": 1,
+                    "stress": 1
+                },
+                {
+                    "id": "e41f547b-f07d-4ca9-9001-ada4ef3a99ca",
+                    "number": 3,
+                    "startNodeId": "98e1cdd1-7b30-4064-b231-aa22316ffd57",
+                    "endNodeId": "69753559-ca04-4e27-9945-e252858fb615",
+                    "length": 4,
+                    "area": 3,
+                    "elastic": 1,
+                    "stress": 1
+                }
+            ],
+            "supports": [
+                {
+                    "id": "d9d8dbce-6e32-41f0-a260-d9991f520040",
+                    "nodeId": "04cb82e6-b9b3-4d8f-881d-a68e1ab4d660"
+                },
+                {
+                    "id": "2d4a847b-1b14-41a5-bcfe-205ff1ac387b",
+                    "nodeId": "69753559-ca04-4e27-9945-e252858fb615"
+                }
+            ],
+            "forces": [
+                {
+                    "id": "ec1ce1f8-ae99-4804-8fa1-1777e5b8625e",
+                    "nodeId": "98e1cdd1-7b30-4064-b231-aa22316ffd57",
+                    "value": 3
+                },
+                {
+                    "id": "a08382a8-48f0-4059-91fc-45e6b5043104",
+                    "nodeId": "6f82583e-859d-4c36-b1c0-c44f0017c9d9",
+                    "value": -2
+                }
+            ],
+            "distributedLoads": [
+                {
+                    "id": "b978fe30-ba39-45bf-8ef0-0c946c2e27b8",
+                    "barId": "a5ba03fc-349c-4c6a-8601-68509d1c30f8",
+                    "value": 2
+                },
+                {
+                    "id": "6332172e-8156-43c5-a2ef-c31161e5f6dc",
+                    "barId": "e41f547b-f07d-4ca9-9001-ada4ef3a99ca",
+                    "value": 1
+                }
+            ]
+        }
+    },
+    {
+        "title": "Задача №6",
+        "value": "task-1",
+        "model": {
+            "id": "8c79e527-cc36-478d-8933-6bbd22298ac4",
+            "nodes": [
+                {
+                    "id": "1511977b-4ba9-4428-89c2-817f1dc9beae",
+                    "x": 0,
+                    "number": 1
+                },
+                {
+                    "id": "a90ff236-603c-4e97-906b-69cd55661502",
+                    "x": 0,
+                    "number": 2
+                },
+                {
+                    "id": "7a11067d-3df1-498c-82b7-924ec4e8ebc5",
+                    "x": 4,
+                    "number": 3
+                }
+            ],
+            "bars": [
+                {
+                    "id": "f12250d6-1373-4968-b5a8-6283e0f9f2bd",
+                    "number": 1,
+                    "startNodeId": "1511977b-4ba9-4428-89c2-817f1dc9beae",
+                    "endNodeId": "a90ff236-603c-4e97-906b-69cd55661502",
+                    "length": 2,
+                    "area": 2,
+                    "elastic": 1,
+                    "stress": 1
+                },
+                {
+                    "id": "53ca9c11-14d9-42f6-b0f8-a79ab273b2b3",
+                    "number": 2,
+                    "startNodeId": "a90ff236-603c-4e97-906b-69cd55661502",
+                    "endNodeId": "7a11067d-3df1-498c-82b7-924ec4e8ebc5",
+                    "length": 4,
+                    "area": 1,
+                    "elastic": 1,
+                    "stress": 1
+                }
+            ],
+            "supports": [
+                {
+                    "id": "8e8533e5-22ad-44ce-b160-8ccd6e20cb4c",
+                    "nodeId": "7a11067d-3df1-498c-82b7-924ec4e8ebc5"
+                }
+            ],
+            "forces": [],
+            "distributedLoads": [
+                {
+                    "id": "a6830691-caa4-4d9f-92de-c4394dbedc25",
+                    "barId": "53ca9c11-14d9-42f6-b0f8-a79ab273b2b3",
+                    "value": -2
+                },
+                {
+                    "id": "2e0fb427-65f2-43a6-ba96-f0656ed33502",
+                    "barId": "f12250d6-1373-4968-b5a8-6283e0f9f2bd",
+                    "value": 9
+                }
+            ]
+        }
+    }
+]

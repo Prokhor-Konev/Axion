@@ -12,8 +12,8 @@ import {
 } from '@pages/project-page/components/editor/components/divide-modal-content';
 import { EDITOR_CONFIG } from '@pages/project-page/components/editor/config';
 import {
-    DeleteChoises, DeleteTarget, DeleteVariant, DivideChoices, DivideMode, EditorTool,
-    ElementsToDelete, LayoutAnchor
+    DeleteChoises, DeleteTarget, DeleteVariant, DivideChoices, DivideMode, ElementsToDelete,
+    LayoutAnchor
 } from '@pages/project-page/components/editor/types';
 import { defineWord } from '@src/utils/define';
 
@@ -48,6 +48,38 @@ export type AddElementPayload = {
 }[StructureElementType];
 
 type DeleteResult = { edge: true; allClean: boolean } & ElementsToDelete | { edge: false };
+
+type UpdateElementFieldPayload =
+    | {
+        type: 'bar';
+        id: string;
+        field: 'length' | 'area' | 'elastic' | 'stress';
+        value: number;
+    }
+    | {
+        type: 'force' | 'distributedLoad';
+        id: string;
+        field: 'value';
+        value: number;
+    };
+
+type UpdateElementField = (payload: UpdateElementFieldPayload) => void;
+
+export const isStructureBar = (v: Object): v is StructureBar => (
+    typeof v === 'object' && 'length' in v && 'startNodeId' in v && 'endNodeId' in v
+)
+export const isStructureNode = (v: Object): v is StructureNode => (
+    typeof v === 'object' && 'x' in v && 'number' in v && typeof v.x === 'number'
+)
+export const isStructureSupport = (v: Object): v is StructureSupport => (
+    typeof v === 'object' && 'id' in v && 'nodeId' in v && Object.keys(v).length === 2
+)
+export const isStructureForce = (v: Object): v is StructureForce => (
+    typeof v === 'object' && 'id' in v && 'nodeId' in v && 'value' in v && Object.keys(v).length === 3
+)
+export const isStructureDistributedLoad = (v: Object): v is StructureDistributedLoad => (
+    typeof v === 'object' && 'id' in v && 'barId' in v && 'value' in v && Object.keys(v).length === 3
+)
 
 const normalizeModel = (model: StructureModel): StructureModel | null => {
     const nodes = [...model.nodes].sort((a, b) => a.x - b.x);
@@ -194,6 +226,7 @@ const getDeleteCountDescription = (elements: ElementsToDelete) => {
 const removeElementsByIds = (model: StructureModel, ids: string[]): StructureModel => {
     const idSet = new Set(ids);
     return {
+        id: model.id,
         nodes: model.nodes.filter(e => !idSet.has(e.id)),
         bars: model.bars.filter(e => !idSet.has(e.id)),
         supports: model.supports.filter(e => !idSet.has(e.id)),
@@ -336,11 +369,12 @@ const mergeDistributedLoads = (
 
 };
 
-export const useEditorStore = createStoreHook<{
-    // Selected tool
-    activeTool: EditorTool;
-    setActiveTool: (tool: EditorTool) => void;
+const createModelRevision = (model: Omit<StructureModel, 'id'>): StructureModel => ({
+    ...model,
+    id: v4()
+})
 
+export const useEditorStore = createStoreHook<{
     // Selected element
     selectedElement: SelectedElement;
     setSelectedElement: (element: SelectedElement) => void;
@@ -361,6 +395,7 @@ export const useEditorStore = createStoreHook<{
     addElement: (params: AddElementPayload) => void;
     addBarAtNode: (nodeId: string, side: 'left' | 'right', params: NewStructureBar) => void;
     addInitialSupport: () => void;
+    updateElementField: UpdateElementField;
 
     // Delete
     requestDelete: (target: DeleteTarget) => void;
@@ -371,10 +406,6 @@ export const useEditorStore = createStoreHook<{
     confirmDivide: (barId: string, choices: DivideChoices) => void;
 
 }>()((set, get) => ({
-    // Active tool
-    activeTool: EditorTool.SELECT,
-    setActiveTool: tool => set({ activeTool: tool, selectedElement: null }),
-
     // Selected Element
     selectedElement: null,
     setSelectedElement: selectedElement => set({ selectedElement }),
@@ -388,17 +419,18 @@ export const useEditorStore = createStoreHook<{
     setLayoutAnchor: layoutAnchor => set({ layoutAnchor }),
 
     // Model
-    model: { bars: [], distributedLoads: [], forces: [], nodes: [], supports: [] },
+    model: { id: '', bars: [], distributedLoads: [], forces: [], nodes: [], supports: [] },
     empty: true,
     setModel: newModel => set({
         model: newModel,
         empty: newModel.nodes.length === 0,
         hoveredElement: null,
         selectedElement: null,
-        layoutAnchor: null,
-        activeTool: EditorTool.SELECT
+        layoutAnchor: null
     }),
-    clearModel: () => get().setModel({ bars: [], distributedLoads: [], forces: [], nodes: [], supports: [] }),
+    clearModel: () => get().setModel(createModelRevision({
+        bars: [], distributedLoads: [], forces: [], nodes: [], supports: []
+    })),
     addElement: ({ type, params }) => set(state => {
         const model = state.model;
         switch (type) {
@@ -411,14 +443,14 @@ export const useEditorStore = createStoreHook<{
                 ) return {};
                 const bar: StructureBar = { ...params, id: v4(), number: 0 };
                 const modelBar = normalizeModel({ ...model, bars: [...model.bars, bar] });
-                return modelBar ? { model: modelBar, empty: modelBar.nodes.length === 0 } : {};
+                return modelBar ? { model: createModelRevision(modelBar), empty: modelBar.nodes.length === 0 } : {};
             case 'support':
                 const hasNode = model.nodes.some(n => n.id === params.nodeId);
                 if (!hasNode) return {};
                 const support: StructureSupport = { ...params, id: v4() }
                 const modelSupport = normalizeModel({ ...model, supports: [...model.supports, support] });
                 return modelSupport
-                    ? { model: modelSupport, empty: modelSupport.nodes.length === 0 }
+                    ? { model: createModelRevision(modelSupport), empty: modelSupport.nodes.length === 0 }
                     : {}
             case 'force':
                 const forceNode = model.nodes.some(n => n.id === params.nodeId);
@@ -426,7 +458,7 @@ export const useEditorStore = createStoreHook<{
                 const force: StructureForce = { ...params, id: v4() }
                 const modelForce = normalizeModel({ ...model, forces: [...model.forces, force] });
                 return modelForce
-                    ? { model: modelForce, empty: modelForce.nodes.length === 0 }
+                    ? { model: createModelRevision(modelForce), empty: modelForce.nodes.length === 0 }
                     : {}
             case 'distributedLoad':
                 const distributedBar = model.bars.some(n => n.id === params.barId);
@@ -437,7 +469,7 @@ export const useEditorStore = createStoreHook<{
                     distributedLoads: [...model.distributedLoads, distributedLoad]
                 });
                 return modelDistributed
-                    ? { model: modelDistributed, empty: modelDistributed.nodes.length === 0 }
+                    ? { model: createModelRevision(modelDistributed), empty: modelDistributed.nodes.length === 0 }
                     : {}
         }
     }),
@@ -472,13 +504,47 @@ export const useEditorStore = createStoreHook<{
             bars: [...model.bars, newBar]
         })
 
-        return nextModel ? { model: nextModel, empty: nextModel.nodes.length === 0 } : {};
+        return nextModel ? { model: createModelRevision(nextModel), empty: nextModel.nodes.length === 0 } : {};
     }),
     addInitialSupport: () => set(state => {
         if (state.model.nodes.length > 0) return {};
         const node: StructureNode = { id: v4(), x: 0, number: 1 };
         const support: StructureSupport = { id: v4(), nodeId: node.id };
-        return { model: { ...state.model, nodes: [node], supports: [support] }, empty: false };
+        return { model: createModelRevision({ ...state.model, nodes: [node], supports: [support] }), empty: false };
+    }),
+    updateElementField: (payload) => set(state => {
+        if (!state.model) return state;
+
+        const { id, field, value } = payload;
+        const model = state.model;
+
+        if (payload.type === 'bar') {
+            const index = model.bars.findIndex(element => element.id === id);
+            if (index === -1) return state;
+
+            const bars = [...model.bars];
+            bars[index] = { ...bars[index], [field]: value };
+
+            return { model: createModelRevision({ ...model, bars }) };
+        }
+
+        if (payload.type === 'force') {
+            const index = model.forces.findIndex(element => element.id === id);
+            if (index === -1) return state;
+
+            const forces = [...model.forces];
+            forces[index] = { ...forces[index], value };
+
+            return { model: createModelRevision({ ...model, forces }) };
+        }
+
+        const index = model.distributedLoads.findIndex(element => element.id === id);
+        if (index === -1) return state;
+
+        const distributedLoads = [...model.distributedLoads];
+        distributedLoads[index] = { ...distributedLoads[index], value };
+
+        return { model: createModelRevision({ ...model, distributedLoads }) };
     }),
 
     // Delete
@@ -583,7 +649,7 @@ export const useEditorStore = createStoreHook<{
 
         if (target.type === 'force') {
             const nextModel = { ...model, forces: model.forces.filter(f => f.id !== target.id) };
-            return { model: nextModel, empty: nextModel.nodes.length === 0 };
+            return { model: createModelRevision(nextModel), empty: nextModel.nodes.length === 0 };
         }
 
         if (target.type === 'support') {
@@ -594,13 +660,13 @@ export const useEditorStore = createStoreHook<{
 
             const nextModel = { ...model, supports: model.supports.filter(s => s.id !== target.id) };
 
-            return { model: nextModel, empty: nextModel.nodes.length === 0 };
+            return { model: createModelRevision(nextModel), empty: nextModel.nodes.length === 0 };
         }
 
         if (target.type === 'distributedLoad') {
             const nextModel = { ...model, distributedLoads: model.distributedLoads.filter(d => d.id !== target.id) };
 
-            return { model: nextModel, empty: nextModel.nodes.length === 0 };
+            return { model: createModelRevision(nextModel), empty: nextModel.nodes.length === 0 };
         }
 
         let nextModel = model;
@@ -699,7 +765,7 @@ export const useEditorStore = createStoreHook<{
         const normalizedModel = normalizeModel(nextModel);
         if (!normalizedModel) return {};
 
-        return { model: normalizedModel, empty: normalizedModel.nodes.length === 0 };
+        return { model: createModelRevision(normalizedModel), empty: normalizedModel.nodes.length === 0 };
     }),
     requestDivide: barId => {
         const bar = get().model.bars.find(item => item.id === barId);
@@ -728,7 +794,7 @@ export const useEditorStore = createStoreHook<{
 
     },
     confirmDivide: (barId, choices) => set({
-        model: divideBar(get().model, barId, choices),
+        model: createModelRevision(divideBar(get().model, barId, choices)),
         selectedElement: null,
         hoveredElement: null,
         layoutAnchor: null,

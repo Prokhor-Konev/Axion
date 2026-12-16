@@ -229,6 +229,9 @@ export const RoughSurface: React.FC<Props> = ({
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
         on?.keydown?.(e);
+
+        if (e.target !== e.currentTarget) return;
+
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             finishInteraction();

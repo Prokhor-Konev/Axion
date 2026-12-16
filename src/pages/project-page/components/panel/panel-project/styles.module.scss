@@ -1,0 +1,25 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px;
+    width: 100%;
+    height: 100%;
+    outline: 0;
+
+    .button {
+        width: 100% !important;
+        background: none !important;
+
+        .button-content {
+            width: 100% !important;
+            
+            span {
+                display: flex !important;
+                gap: 8px;
+            }
+        }
+    }
+}

@@ -1,4 +1,4 @@
-import { StructureModel } from '@api/projects-api/types';
+import { StructureBar, StructureModel } from '@api/projects-api/types';
 
 import {
     LayoutBar, LayoutDistributedLoad, LayoutForce, LayoutModel, LayoutNode, LayoutSupport
@@ -20,14 +20,16 @@ export const getStructureLayout = (
         forces: [], distributedLoads: [], axisY
     };
 
+    const barsByNodes = new Map<string, StructureBar>();
+    for (const bar of model.bars) {
+        const key = [bar.startNodeId, bar.endNodeId].sort().join(':');
+        barsByNodes.set(key, bar);
+    }
     const segments = orderedNodes.slice(1).map((node, i) => {
         const prev = orderedNodes[i];
-        const bar = model.bars.find(b =>
-            (b.startNodeId === prev.id && b.endNodeId === node.id)
-            || (b.startNodeId === node.id && b.endNodeId === prev.id)
-        )
-        return { prev, node, bar };
-    })
+        const key = [prev.id, node.id].sort().join(':');
+        return { prev, node, bar: barsByNodes.get(key) };
+    });
 
     const totalWidth = segments.reduce(
         (sum, segments) => sum + (segments.bar

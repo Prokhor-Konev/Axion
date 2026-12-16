@@ -17,7 +17,10 @@ export const THEMES: Themes = {
             "warning": '#F1955C',
             "danger": '#FF4A4D',
             "success": '#6EC448',
-            'distributed': '#1454C4'
+            'distributed': '#1454C4',
+            'nx': '#3767B9',
+            'sigmaX': '#2AA367',
+            'ux': '#A3712A'
         },
         assets: {
             "home-background": darkAndLightHomeBackground
@@ -37,7 +40,10 @@ export const THEMES: Themes = {
             "warning": "#F1955C",
             "danger": "#FF4A4D",
             "success": '#6EC448',
-            'distributed': '#1045a1'
+            'distributed': '#1045a1',
+            'nx': '#2A4E8C',
+            'sigmaX': '#207E4F',
+            'ux': '#785320'
         },
         assets: {
             "home-background": darkAndLightHomeBackground

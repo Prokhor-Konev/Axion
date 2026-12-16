@@ -1,5 +1,7 @@
 import { StructureModel } from '@api/projects-api/types';
 
+import { EDITOR_CONFIG } from '../config';
+
 
 type RankMetric = 'length' | 'area';
 
@@ -73,3 +75,9 @@ export const getModelRanking = (model: StructureModel, metric: RankMetric): Map<
     }
     return cached[metric];
 };
+
+export const getMaxBarHeight = (model: StructureModel) => {
+    return EDITOR_CONFIG.dimensions.bar.heightByRank * Math.max(
+        ...getModelRanking(model, 'area').values()
+    );
+}

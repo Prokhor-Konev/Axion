@@ -17,11 +17,7 @@ export type AppTabType = {
     path: string;
 }
 
-type Props = {
-    onTabCreate?: () => void;
-}
-
-export const AppTabs: React.FC<Props> = ({ onTabCreate }) => {
+export const AppTabs: React.FC = () => {
     const { tabs: openedTabs, currentTabId, openTab, closeTab } = useAppTabsStore(useShallow(state => ({ ...state })));
 
     const location = useLocation();

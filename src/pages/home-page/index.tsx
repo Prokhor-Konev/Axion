@@ -30,8 +30,10 @@ export const HomePage: React.FC = () => {
     const data = useMemo(() => (
         [...projects]
             .sort((a, b) => {
-                const sortCoeff = sort === 'desc' ? -1 : 1;
-                return a.updatedAt.localeCompare(b.createdAt) * sortCoeff;
+                const aT = new Date(a.updatedAt).getTime();
+                const bT = new Date(b.updatedAt).getTime();
+                const coeff = sort === 'desc' ? -1 : 1;
+                return coeff * (aT - bT);
             })
             .filter(p => handleSearch(p.name, query))
     ), [projects, sort, query])

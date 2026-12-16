@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
+import { useShallow } from 'zustand/shallow';
 
+import { useEditorViewportStore } from '@store/editor-viewport.store';
 import { hexToRGB, useTheme } from '@themes';
 
 import { EDITOR_CONFIG } from '../../../config';
@@ -15,23 +17,27 @@ const getGridPositions = (size: number, step: number, offset = 0): number[] => {
     return Array.from({ length: Math.max(0, count) }, (_, i) => first + i * step);
 };
 
-export const GridLayer: React.FC<EditorLayerProps> = ({ width, height, viewport }) => {
+export const GridLayer: React.FC<EditorLayerProps> = ({ width, height }) => {
+    const viewport = useEditorViewportStore(useShallow(s => s.viewport));
+
     const { theme } = useTheme();
     const rgbBG = hexToRGB(theme.colors.bg);
 
     const grid = useMemo(() => {
         const minorStep = EDITOR_CONFIG.grid.minorStep;
         const majorStep = minorStep * EDITOR_CONFIG.grid.majorStepMultiplier;
+
         const minorStepScreen = minorStep * viewport.scale;
         const majorStepScreen = majorStep * viewport.scale;
-        const offsetY = height / 2 * (1 - viewport.scale);
+
+        const offsetY = height / 2 * (1 - viewport.scale) + viewport.offsetY;
         return {
             minorX: getGridPositions(width, minorStepScreen, viewport.offsetX),
             majorX: getGridPositions(width, majorStepScreen, viewport.offsetX),
             minorY: getGridPositions(height, minorStepScreen, offsetY),
             majorY: getGridPositions(height, majorStepScreen, offsetY)
         };
-    }, [width, height, viewport.scale, viewport.offsetX]);
+    }, [width, height, viewport.scale, viewport.offsetX, viewport.offsetY]);
 
     return (
         <svg
@@ -51,7 +57,7 @@ export const GridLayer: React.FC<EditorLayerProps> = ({ width, height, viewport 
                         ...grid.minorY.map(y => `M 0 ${y} H ${width}`)
                     ].join(' ')}
                     fill="none"
-                    stroke="var(--stroke)"
+                    stroke={theme.colors.stroke}
                     strokeWidth="0.5"
                     opacity="0.1"
                 />
@@ -63,7 +69,7 @@ export const GridLayer: React.FC<EditorLayerProps> = ({ width, height, viewport 
                         ...grid.majorY.map(y => `M 0 ${y} H ${width}`)
                     ].join(' ')}
                     fill="none"
-                    stroke="var(--stroke)"
+                    stroke={theme.colors.stroke}
                     strokeWidth="1"
                     opacity="0.15"
                 />

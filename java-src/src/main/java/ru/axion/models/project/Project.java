@@ -11,7 +11,7 @@ public record Project(
         Instant createdAt,
         Instant updatedAt,
         StructureModel model,
-        Object results
+        CalculatedResult results
 ) {
     public static Project create(String name) {
         UUID id = UUID.randomUUID();

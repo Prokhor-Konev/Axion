@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { RoughSurface } from '@components/rough-surface';
 
@@ -12,10 +12,14 @@ type Props = {
 }
 
 export const Loader: React.FC<Props> = ({ loading, type = 'spin', size = 24, children = null }) => {
-    const [exitComplete, setExitComplete] = useState(false);
+    const [exitComplete, setExitComplete] = useState(!loading);
+
+    useEffect(() => {
+        if (loading) setExitComplete(false);
+    }, [loading]);
 
     if (!loading && exitComplete) return children;
-    
+
     return (
         <AnimatePresence onExitComplete={() => setExitComplete(true)}>
             {loading

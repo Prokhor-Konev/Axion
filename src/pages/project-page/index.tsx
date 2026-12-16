@@ -8,7 +8,9 @@ import { useEditorStore } from '@src/store/editor.store';
 import { useProjectsStore } from '@src/store/projects.store';
 import { useSettingsStore } from '@src/store/settings.store';
 import { useAppTabsStore } from '@src/store/tabs.store';
+import { useEditorResultsStore } from '@store/editor-results.store';
 
+import { DiagrammData } from './components/diagramm-data';
 import { Editor } from './components/editor';
 import { Panel } from './components/panel';
 import s from './styles.module.scss';
@@ -19,6 +21,7 @@ export const ProjectPage: React.FC = () => {
 
     const { get: getProject, currentProject } = useProjectsStore(useShallow(s => ({ ...s })));
     const { setModel } = useEditorStore(useShallow(s => ({ ...s })));
+    const { updateResults } = useEditorResultsStore(useShallow(s => ({ ...s })));
     const { closeTab, currentTabId } = useAppTabsStore(useShallow(s => ({ ...s })));
     const { config, initialized } = useSettingsStore(useShallow(s => ({ ...s })))
 
@@ -37,9 +40,14 @@ export const ProjectPage: React.FC = () => {
     }, [id])
 
     useEffect(() => {
-        if (!currentProject || currentProject?.id !== id) return;
+        if (!currentProject?.model) return;
         setModel(currentProject.model);
     }, [id, currentProject?.id, currentProject?.model, setModel]);
+
+    useEffect(() => {
+        if (!currentProject?.id) return;
+        updateResults(currentProject.id, currentProject.results, currentProject.model);
+    }, [id, currentProject?.id, currentProject?.results, updateResults]);
 
     return (
         <div className={s.container}>
@@ -52,7 +60,10 @@ export const ProjectPage: React.FC = () => {
                     />
                 ))}
             </div>
-            <div className={s.workspace}><Editor /></div>
+            <div className={s.workspace}>
+                <Editor />
+                <DiagrammData />
+            </div>
             <div className={`${s['panels-container']} ${s.right}`}>
                 {rightPanels.map((panel, i) => (
                     <Panel

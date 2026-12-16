@@ -1,0 +1,40 @@
+.container {
+    position: relative;
+}
+
+.tooltip {
+    position: absolute;
+    max-width: 256px;
+    width: fit-content;
+    height: fit-content;
+    min-height: 24px;
+    box-shadow: 0 4px 20px 4px rgba(0, 0, 0, 0.3);
+    z-index: 1003;
+
+    $gap: 8px;
+
+    &.top {
+        bottom: calc(100% + $gap);
+        left: 0;
+    }
+
+    &.bottom {
+        top: calc(100% + $gap);
+        left: 0;
+    }
+
+    &.left {
+        right: calc(100% + $gap);
+        top: 0;
+    }
+
+    &.right {
+        left: calc(100% + $gap);
+        top: 0;
+    }
+
+    .content {
+        font-size: var(--sm);
+        user-select: none;
+    }
+}

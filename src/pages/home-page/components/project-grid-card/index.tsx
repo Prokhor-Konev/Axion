@@ -62,11 +62,11 @@ export const ProjectGridCard: React.FC<Props> = ({ data }) => {
                 }}
             >
                 <div className={s['preview-container']}>
-                    {data.previewUrl
+                    {data.previewData
                         ? <img
                             draggable={false}
                             className={s['preview-image']}
-                            src={`data:image/png;base64,${data.previewUrl}`}
+                            src={data.previewData}
                             alt='Не нашли конструкцию'
                         />
                         : <RoughSurface

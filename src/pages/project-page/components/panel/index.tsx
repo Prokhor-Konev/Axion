@@ -4,7 +4,8 @@ import { PanelSetting, PanelType } from '@api/settings-api/types';
 import { IconButton } from '@components/icon-button';
 import { RoughSurface } from '@components/rough-surface';
 
-import { PanelTools } from './panel-tools';
+import { PanelProject } from './panel-project';
+import { PanelProperties } from './panel-properties';
 import s from './styles.module.scss';
 
 
@@ -56,12 +57,8 @@ export const Panel: React.FC<Props> = ({ data, sideCount }) => {
                 </div>
             </RoughSurface>
             <div className={s.content} tabIndex={-1}>
-                {data.type === PanelType.TOOLS
-                    ? <PanelTools />
-                    : null
-                }
                 {data.type === PanelType.PROJECT
-                    ? <></>
+                    ? <PanelProject />
                     : null
                 }
                 {data.type === PanelType.STRUCTURE
@@ -69,7 +66,7 @@ export const Panel: React.FC<Props> = ({ data, sideCount }) => {
                     : null
                 }
                 {data.type === PanelType.PROPERTIES
-                    ? <></>
+                    ? <PanelProperties />
                     : null
                 }
             </div>

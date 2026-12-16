@@ -1,7 +1,7 @@
 {
   "name": "axion",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "main": ".dist-electron/main.js",
   "scripts": {
@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@ant-design/icons": "6.3.4",
+    "html-to-image": "1.11.13",
     "lodash": "4.18.1",
     "moment": "2.31.0",
     "motion": "14.4.0",

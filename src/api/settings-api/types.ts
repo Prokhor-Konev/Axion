@@ -13,7 +13,6 @@ export interface PanelSetting {
 }
 
 export enum PanelType {
-    TOOLS = "TOOLS",
     PROJECT = "PROJECT",
     PROPERTIES = "PROPERTIES",
     STRUCTURE = "STRUCTURE"

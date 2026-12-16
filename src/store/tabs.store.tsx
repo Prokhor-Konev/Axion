@@ -13,6 +13,7 @@ export const useAppTabsStore = createStoreHook<{
     openTab: (id: string) => void;
     closeTab: (id: string) => void;
     addTab: (params: Omit<AppTabType, 'id'>) => AppTabType;
+    updateTabTitle: (path: string, title: string) => void;
 }>()((set, get) => ({
     tabs: [],
     currentTabId: null,
@@ -31,7 +32,10 @@ export const useAppTabsStore = createStoreHook<{
         const tabsIds = get().tabs.map(t => t.id);
         if (!tabsIds.includes(id)) return;
         set({ currentTabId: id });
-    }
+    },
+    updateTabTitle: (path, title) => set(state => ({
+        tabs: [...state.tabs].map(t => t.path === path ? ({ ...t, title }) : t)
+    }))
 }), ({ set }) => ({
     initialize: async () => {
         set({

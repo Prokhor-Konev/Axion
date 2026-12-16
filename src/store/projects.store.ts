@@ -1,5 +1,7 @@
 import { ProjectsApi } from '@api/projects-api';
-import { ProjectCreateDTO, ProjectDTO, ProjectUpdateDTO } from '@api/projects-api/types';
+import {
+    CalculateProjectResponse, ProjectCreateDTO, ProjectDTO, ProjectModelUpdateDTO, ProjectUpdateDTO
+} from '@api/projects-api/types';
 
 import { createStoreHook } from './create-store-hook';
 import { dispatchErrors, dispatchWarnings } from './toasts.store';
@@ -38,14 +40,14 @@ export const useProjectsStore = createStoreHook<{
         if (response.success) {
             set(state => ({
                 projects: state.projects.map(p => p.id === params.id
-                    ? { ...p, name: params.name || p.name, previewUrl: params.previewUrl || p.previewUrl }
+                    ? { ...p, name: params.name ?? p.name, previewUrl: params.previewData ?? p.previewData }
                     : { ...p }
                 ),
                 currentProject: state.currentProject?.id === params.id
                     ? {
                         ...state.currentProject,
-                        name: params.name || state.currentProject,
-                        previewUrl: params.previewUrl || state.currentProject.previewUrl
+                        name: params.name ?? state.currentProject,
+                        previewUrl: params.previewData ?? state.currentProject.previewData
                     } as ProjectDTO
                     : state.currentProject
             }));
@@ -58,6 +60,37 @@ export const useProjectsStore = createStoreHook<{
             set(state => ({ projects: state.projects.filter(p => p.id !== id) }));
             if (response.warnings) dispatchWarnings(response.warnings);
         } else dispatchErrors(response.error);
+    },
+    updateModel: async (params: ProjectModelUpdateDTO) => {
+        const response = await ProjectsApi.updateModel(params);
+        if (response.success) {
+            set(state => ({
+                currentProject: state.currentProject?.id === params.id
+                    ? { ...state.currentProject, ...response.data.project }
+                    : state.currentProject,
+                projects: state.projects.map(p => p.id === params.id
+                    ? { ...p, ...response.data.project }
+                    : p
+                ),
+            }));
+            if (response.warnings) dispatchWarnings(response.warnings);
+        } else dispatchErrors(response.error);
+    },
+    calculate: async (params: CalculateProjectResponse) => {
+        const response = await ProjectsApi.calculate(params);
+        if (response.success) {
+            set(state => ({
+                currentProject: state.currentProject?.id === params.id
+                    ? { ...state.currentProject, ...response.data.project }
+                    : state.currentProject,
+                projects: state.projects.map(p => p.id === params.id
+                    ? { ...p, ...response.data.project }
+                    : p
+                )
+            }))
+            if (response.warnings) dispatchWarnings(response.warnings);
+        } else dispatchErrors(response.error);
+        return response.success;
     }
 }));
 
