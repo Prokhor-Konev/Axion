@@ -69,7 +69,7 @@ Axion - приложение для инженерных расчётов сте
 
 <div align="center">
 
-[![Latest Release](https://img.shields.io/github/v/release/Prokhor-Konev/Axion?label=Latest%20Release&color=blue&style=for-the-badge&logo=github)](https://github.com/Prokhor-Konev/Axion/releases)
+[![Latest Release](https://img.shields.io/github/v/release/Prokhor-Konev/Axion?label=Latest%20Release&color=blue&style=for-the-badge&logo=github)](https://github.com/Prokhor-Konev/Axion/releases/latest)
 
 **[Все версии и сборки Axion](https://github.com/Prokhor-Konev/Axion/releases)**
 
