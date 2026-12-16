@@ -49,6 +49,9 @@ const createSplashWindow = async (): Promise<void> => {
         await new Promise<void>(resolve => splashWindow?.once('ready-to-show', resolve));
         if (!splashWindow.isDestroyed()) splashWindow.show();
     }
+    splashWindow.on('close', () => {
+        if (!mainWindow?.isVisible() || mainWindow.isDestroyed()) app.quit();
+    })
 }
 
 const createMainWindow = (): void => {

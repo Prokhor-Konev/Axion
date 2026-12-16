@@ -26,7 +26,7 @@ Axion - приложение для инженерных расчётов сте
 
 <!-- Основной скриншот интерфейса -->
 <div align="center">
-<img src="assets/readme/interface.png" width="100%" alt="Axion Interface" />
+<img src="src/assets/readme/home-page.jpg" width="100%" alt="Главная страница" />
 </div>
 
 ## Features
@@ -44,7 +44,7 @@ Axion - приложение для инженерных расчётов сте
 <summary>Расчётная схема</summary>
 
 <div align="center">
-<img src="assets/readme/model.png" width="100%" alt="Calculation Model" />
+<img src="src/assets/readme/project-page.jpg" width="100%" alt="Конструкция в проекте" />
 </div>
 
 </details>
@@ -54,7 +54,13 @@ Axion - приложение для инженерных расчётов сте
 <summary>Результаты расчётов</summary>
 
 <div align="center">
-<img src="assets/readme/results.png" width="100%" alt="Calculation Results" />
+<img src="src/assets/readme/results-page.jpg" width="100%" alt="Результаты расчётов" />
+</div>
+<div align="center">
+<img src="src/assets/readme/results-page-table.jpg" width="100%" alt="Результаты расчётов" />
+</div>
+<div align="center">
+<img src="src/assets/readme/results-page-analytic.jpg" width="100%" alt="Результаты расчётов" />
 </div>
 
 </details>
