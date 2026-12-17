@@ -1,5 +1,6 @@
 import { ChildProcess, spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
+import fs from 'node:fs';
 import { createInterface, Interface } from 'node:readline';
 
 import { JavaProcessConfig } from './java-process.config.js';
@@ -33,9 +34,9 @@ export class JavaProcessManager extends EventEmitter<JavaProcessEvents> {
 
     start() {
         if (this.process || this.isReady || this.stopping) return;
-
         if (this.state !== 'restarting') this.setState('starting');
 
+        if (!fs.existsSync(Config.cwd)) fs.mkdirSync(Config.cwd, { recursive: true });
         const process: ChildProcess = spawn(
             Config.javaPath,
             [
